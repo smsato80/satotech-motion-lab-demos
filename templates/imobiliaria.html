@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Prime Imóveis, casas e apartamentos de alto padrão com visita acompanhada e documentação conferida antes do anúncio.">
+<title>Prime | Imóveis de alto padrão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf8f4;color:#1d2733;font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 5vw;background:rgba(250,248,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e6ddcb}
+.logo{font-family:Fraunces,serif;font-size:27px;font-weight:600;letter-spacing:.04em}.logo span{color:#a07d2c}
+nav{display:flex;gap:20px;font-size:13px;font-weight:500}nav a{color:inherit;text-decoration:none}nav a:hover{color:#a07d2c}
+.btn{display:inline-block;background:#1d2733;color:#fff;padding:12px 22px;text-decoration:none;font-weight:600;font-size:14px;border:0;cursor:pointer;border-radius:4px}.btn:hover{background:#a07d2c}
+.btn-o{background:#fff;color:#1d2733;border:1px solid #cfc3a5}
+.hero{padding:150px 5vw 72px;background:linear-gradient(180deg,#f3edde,#faf8f4)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;max-width:1180px;margin:0 auto}
+.kicker{color:#a07d2c;letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:700;margin:0}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(40px,7vw,72px);line-height:1.05;margin:.3em 0}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(29px,5vw,46px);line-height:1.1;margin:.25em 0 .5em}
+.hero p{color:#55606c;font-size:17px;max-width:520px}
+.hero-art{border-radius:18px;min-height:340px;background:linear-gradient(155deg,#d9c491,#8f7440 55%,#4d3f22);position:relative;overflow:hidden}
+.hero-art::after{content:"Casa Jardim\A 420 m² · 4 suítes · R$ 3.850.000";white-space:pre;position:absolute;left:22px;bottom:20px;color:#fff;font-family:Fraunces,serif;font-size:23px;line-height:1.35}
+.search{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.search select,.search input{padding:12px;border:1px solid #cfc3a5;border-radius:6px;font:inherit;background:#fff}
+section{padding:70px 5vw}.wrap{max-width:1180px;margin:0 auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid #e6ddcb;border-radius:14px;padding:26px}.card h3{font-family:Fraunces,serif;font-size:22px;margin:0 0 8px}.card p{color:#55606c;font-size:15px;margin:0}
+.track{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 18px;cursor:grab;scrollbar-width:thin}.track:active{cursor:grabbing}
+.prop{flex:0 0 320px;background:#fff;border:1px solid #e6ddcb;border-radius:16px;overflow:hidden;user-select:none;transition:box-shadow .3s}
+.prop .art{height:170px;padding:16px;display:flex;align-items:flex-end;color:#fff;font-family:Fraunces,serif;font-size:21px}
+.prop .body{padding:18px}.prop h3{font-family:Fraunces,serif;margin:0 0 4px;font-size:21px}.prop p{color:#55606c;font-size:14px;margin:0}
+.price{font-size:21px;font-weight:700;color:#1d2733}.meta{display:flex;gap:12px;font-size:13px;color:#7a6a42;margin-top:8px;flex-wrap:wrap}
+.g1{background:linear-gradient(150deg,#7d6535,#2e2716)}.g2{background:linear-gradient(150deg,#5d7263,#22302a)}.g3{background:linear-gradient(150deg,#8a5a3a,#33200f)}.g4{background:linear-gradient(150deg,#54677e,#1d2836)}.g5{background:linear-gradient(150deg,#97793f,#3a2d12)}.g6{background:linear-gradient(150deg,#6e5a70,#2b2130)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}.stat b{display:block;font-family:Fraunces,serif;font-size:37px}.stat span{color:#55606c;font-size:13px}
+.quote{font-family:Fraunces,serif;font-size:clamp(22px,3.2vw,31px);max-width:780px}
+.cta{background:#1d2733;color:#f2ecdd;border-radius:18px;padding:36px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+.cta p{color:#c9c2ae}label{display:block;font-size:13px;margin:12px 0 5px}input,select{width:100%;padding:12px;background:#141b24;border:1px solid #3d4854;color:#fff;font:inherit;border-radius:6px}
+footer{padding:30px 5vw;border-top:1px solid #e6ddcb;color:#7c7462;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+@media(max-width:760px){nav{display:none}.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.cta{grid-template-columns:1fr;padding:24px}.prop{flex-basis:272px}header .btn{padding:10px 14px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="logo">Prime<span>.</span></div><nav><a href="#imoveis">Imóveis</a><a href="#como">Como trabalhamos</a><a href="#vender">Vender seu imóvel</a><a href="#contato">Contato</a></nav><a class="btn" href="#imoveis">Ver imóveis</a></header>
+<section class="hero"><div class="hero-grid">
+<div><p class="kicker">Imóveis de alto padrão, Curitiba e região</p>
+<h1>Comprar casa boa leva tempo. A gente encurta o caminho.</h1>
+<p>Selecionamos poucos imóveis por vez, todos visitados pela nossa equipe e com documentação conferida antes do anúncio. Você não perde fim de semana com visita que não vale a pena.</p>
+<form class="search" id="busca"><select aria-label="Tipo"><option>Casa</option><option>Apartamento</option><option>Cobertura</option></select><select aria-label="Suítes"><option>3+ suítes</option><option>4+ suítes</option><option>5+ suítes</option></select><input type="text" placeholder="Bairro" aria-label="Bairro" style="flex:1;min-width:120px"><button class="btn" type="submit">Buscar</button></form>
+<p id="busca-ok" role="status" style="font-size:13px;color:#a07d2c;font-weight:600"></p></div>
+<div class="hero-art" role="img" aria-label="Ilustração em gradiente do imóvel em destaque, Casa Jardim"></div>
+</div></section>
+
+<section id="imoveis"><div class="wrap"><p class="kicker">Vitrine</p><h2>Imóveis em destaque</h2><p style="color:#55606c">Arraste para o lado. Passe o cursor sobre os cards no computador para ver o efeito de profundidade. Preços fictícios.</p>
+<div class="track" id="track" tabindex="0" aria-label="Lista de imóveis, arrastável">
+<article class="prop tilt"><div class="art g1">Casa Jardim</div><div class="body"><h3>Casa Jardim</h3><p>Bairro fictício Alto da Serra</p><div class="meta"><span>420 m²</span><span>4 suítes</span><span>6 vagas</span></div><p class="price" style="margin-top:10px">R$ 3.850.000</p></div></article>
+<article class="prop tilt"><div class="art g2">Cobertura Vista</div><div class="body"><h3>Cobertura Vista</h3><p>Bairro fictício Centro Alto</p><div class="meta"><span>310 m²</span><span>3 suítes</span><span>Terraço</span></div><p class="price" style="margin-top:10px">R$ 4.200.000</p></div></article>
+<article class="prop tilt"><div class="art g3">Casa Lago</div><div class="body"><h3>Casa Lago</h3><p>Condomínio fictício Beira Lago</p><div class="meta"><span>520 m²</span><span>5 suítes</span><span>Piscina</span></div><p class="price" style="margin-top:10px">R$ 5.600.000</p></div></article>
+<article class="prop tilt"><div class="art g4">Apto. Parque</div><div class="body"><h3>Apto. Parque</h3><p>Em frente ao parque fictício</p><div class="meta"><span>210 m²</span><span>3 suítes</span><span>2 vagas</span></div><p class="price" style="margin-top:10px">R$ 2.450.000</p></div></article>
+<article class="prop tilt"><div class="art g5">Casa Pedra</div><div class="body"><h3>Casa Pedra</h3><p>Bairro fictício Vila Alta</p><div class="meta"><span>380 m²</span><span>4 suítes</span><span>Escritório</span></div><p class="price" style="margin-top:10px">R$ 3.300.000</p></div></article>
+<article class="prop tilt"><div class="art g6">Cobertura Sul</div><div class="body"><h3>Cobertura Sul</h3><p>Bairro fictício Jardim Sul</p><div class="meta"><span>280 m²</span><span>4 suítes</span><span>Vista livre</span></div><p class="price" style="margin-top:10px">R$ 3.950.000</p></div></article>
+</div></div></section>
+
+<section id="como" style="background:#f3edde"><div class="wrap"><p class="kicker">Como trabalhamos</p><h2>Compra sem susto no cartório</h2>
+<div class="grid3">
+<article class="card"><h3>Documentação antes do anúncio</h3><p>Matrícula, certidões e dívidas do imóvel conferidos antes de publicar. Se houver pendência, ela aparece na ficha, sem letra miúda.</p></article>
+<article class="card"><h3>Visita acompanhada</h3><p>Corretor que conhece o imóvel de verdade, não só a ficha. Ele aponta o que o anúncio não mostra, inclusive os pontos fracos.</p></article>
+<article class="card"><h3>Proposta por escrito</h3><p>Toda negociação registrada por escrito, com prazos e condições. Nada de acordo verbal que muda na hora de assinar.</p></article>
+<article class="card"><h3>Financiamento orientado</h3><p>Simulação com 3 bancos e comparação de custo total, não só da parcela. Você decide com a conta completa na mesa.</p></article>
+<article class="card"><h3>Escritura acompanhada</h3><p>Ficamos até a assinatura e a entrega das chaves, conferindo cada cláusula com o seu advogado quando você tiver um.</p></article>
+<article class="card"><h3>Pós-venda de 90 dias</h3><p>Depois da mudança, seguimos disponíveis por 90 dias para qualquer dúvida sobre o imóvel e a documentação.</p></article>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="stats"><div class="stat"><b>260+</b><span>imóveis vendidos desde 2014</span></div><div class="stat"><b>38 dias</b><span>tempo médio de venda</span></div><div class="stat"><b>100%</b><span>anúncios com documentação conferida</span></div><div class="stat"><b>4,9/5</b><span>nota média de compradores</span></div></div>
+<p class="quote" style="margin-top:46px">“Visitamos 4 casas em um sábado e todas batiam com o anúncio. Fechamos na terceira, sem nenhuma surpresa na escritura.”</p>
+<p style="color:#7c7462">André e Luiza M., compradores fictícios para demonstração.</p>
+</div></section>
+
+<section id="vender"><div class="wrap"><div class="cta">
+<div><p class="kicker" style="color:#d3af5f">Vender seu imóvel</p><h2>Avaliação honesta em 48 horas</h2><p>Visitamos o imóvel, comparamos com vendas reais do bairro e entregamos uma faixa de preço com a conta explicada. Sem inflar valor para ganhar o anúncio.</p><p>Rua Fictícia, 700, Curitiba PR<br>contato@prime.example<br>Seg a sáb, 9h às 18h</p></div>
+<form id="form"><label for="n">Nome</label><input id="n" required autocomplete="name"><label for="t">Tipo do imóvel</label><select id="t"><option>Casa</option><option>Apartamento</option><option>Cobertura</option><option>Terreno</option></select><label for="b">Bairro</label><input id="b" placeholder="Bairro e cidade"><p><button class="btn" type="submit" style="width:100%;background:#a07d2c">Pedir avaliação</button></p><p id="ok" role="status" style="color:#d3af5f;font-weight:600"></p></form>
+</div></div></section>
+<footer id="contato"><span>Prime Imóveis. Empresa fictícia, site demonstrativo SatoTech Motion Lab</span><span><a href="../index.html" style="color:inherit">Voltar ao catálogo</a> · Motion. Design. Experience.</span></footer>
+<script>
+const track=document.getElementById('track');let down=false,sx=0,sl=0;
+track.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=track.scrollLeft;track.setPointerCapture(e.pointerId);});
+track.addEventListener('pointermove',e=>{if(down)track.scrollLeft=sl-(e.clientX-sx);});
+['pointerup','pointercancel'].forEach(ev=>track.addEventListener(ev,()=>down=false));
+// Tilt 3D só com ponteiro fino e sem reduced-motion
+const fine=matchMedia('(pointer: fine)').matches, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(fine&&!reduced){document.querySelectorAll('.tilt').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(800px) rotateY('+(px*7)+'deg) rotateX('+(-py*7)+'deg)';card.style.boxShadow='0 18px 36px rgba(60,45,10,.18)';});card.addEventListener('pointerleave',()=>{card.style.transform='';card.style.boxShadow='';});});}
+document.getElementById('busca').addEventListener('submit',e=>{e.preventDefault();document.getElementById('busca-ok').textContent='Busca de demonstração: 6 imóveis exibidos na vitrine abaixo.';document.getElementById('imoveis').scrollIntoView({behavior:reduced?'auto':'smooth'});});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Pedido registrado nesta demonstração. Retornamos em até 48h úteis. Nenhum dado foi enviado.';e.target.reset();});
+</script>
+</body>
+</html>

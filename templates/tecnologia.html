@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Nexo Labs, software sob medida para operações que não podem parar. Sistemas web, automação com aprovação humana e painéis de dados.">
+<title>Nexo Labs | Software sob medida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#04070d;color:#dbeafe;font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+.mono{font-family:"IBM Plex Mono",monospace}
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 5vw;background:rgba(4,7,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid #12293a}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}.logo span{color:#22d3ee}
+nav{display:flex;gap:20px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:600}nav a{color:inherit;text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:#22d3ee}
+.btn{display:inline-block;background:#22d3ee;color:#04202b;padding:12px 20px;text-decoration:none;font-weight:700;font-size:14px;border:0;cursor:pointer;border-radius:6px}.btn:hover{background:#67e8f9}
+.btn-o{background:transparent;border:1px solid #2b4a61;color:#dbeafe}
+.hero{position:relative;padding:150px 5vw 80px;overflow:hidden;background:linear-gradient(180deg,#071120,#04070d)}
+#particles{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero-in{position:relative;max-width:840px}
+.kicker{color:#22d3ee;font-family:"IBM Plex Mono",monospace;font-size:13px;margin:0}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(40px,8vw,76px);line-height:1.02;margin:.3em 0}
+h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.1;margin:.25em 0 .5em}
+.hero p{color:#a9c2d8;max-width:580px;font-size:17px}
+.term{background:#020409;border:1px solid #1c3a4f;border-radius:10px;padding:18px 20px;max-width:620px;margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:14px;color:#a5f3fc;min-height:96px}
+.term .prompt{color:#22d3ee}.cursor{display:inline-block;width:9px;height:16px;background:#22d3ee;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+section{padding:70px 5vw}.wrap{max-width:1160px;margin:0 auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#08111d;border:1px solid #16324a;border-radius:12px;padding:26px}.card h3{font-family:"Space Grotesk",sans-serif;font-size:21px;margin:6px 0 8px}.card p{color:#9db8cf;font-size:15px;margin:0}
+.tag{font-family:"IBM Plex Mono",monospace;color:#22d3ee;font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{border-top:2px solid #22d3ee;padding-top:14px}.step b{font-family:"IBM Plex Mono",monospace;color:#22d3ee}.step h3{margin:6px 0;font-size:17px}.step p{color:#9db8cf;font-size:14px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:36px}.stat span{color:#9db8cf;font-size:13px}
+.quote{font-size:clamp(20px,3vw,28px);font-weight:600;max-width:800px}
+.cta{background:#08111d;border:1px solid #16324a;border-radius:14px;padding:34px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+label{display:block;font-size:13px;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;background:#04070d;border:1px solid #24455e;color:#dbeafe;font:inherit;border-radius:6px}
+footer{padding:30px 5vw;border-top:1px solid #12293a;color:#7d97ad;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){nav{display:none}.grid3,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.cta{grid-template-columns:1fr;padding:22px}header .btn{padding:10px 12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}#particles{display:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">nexo<span>_labs</span></div><nav><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#resultados">Resultados</a><a href="#contato">Contato</a></nav><a class="btn" href="#contato">Pedir diagnóstico</a></header>
+<section class="hero"><canvas id="particles" aria-hidden="true"></canvas>
+<div class="hero-in"><p class="kicker">$ studio de software sob medida</p>
+<h1>Sistema feito para a sua operação, não o contrário.</h1>
+<p>Construímos sistemas web, automações com aprovação humana e painéis de dados para empresas de 10 a 300 pessoas. Escopo fechado, prazo em contrato e código seu desde o primeiro dia.</p>
+<p><a class="btn" href="#contato">Pedir diagnóstico gratuito</a> <a class="btn btn-o" href="#processo">Ver como trabalhamos</a></p>
+<div class="term" aria-label="Terminal de demonstração"><span class="prompt">nexo@lab:~$</span> <span id="type"></span><span class="cursor" aria-hidden="true"></span><div id="term-out" style="color:#7dd3fc;margin-top:6px"></div></div>
+</div></section>
+
+<section id="servicos"><div class="wrap"><p class="kicker">// serviços</p><h2>O que entregamos</h2>
+<div class="grid3">
+<article class="card"><span class="tag">01 / sistemas</span><h3>Sistemas web internos</h3><p>Pedidos, estoque, agenda e financeiro em um sistema só, com login por função e registro de quem fez o quê.</p></article>
+<article class="card"><span class="tag">02 / automação</span><h3>Automação com freio</h3><p>Robôs que preparam o trabalho e param para aprovação humana antes de enviar, cobrar ou alterar qualquer dado.</p></article>
+<article class="card"><span class="tag">03 / dados</span><h3>Painéis de decisão</h3><p>Vendas, produção e atendimento em painéis que atualizam sozinhos. Sem planilha copiada e colada na sexta à noite.</p></article>
+<article class="card"><span class="tag">04 / integração</span><h3>Integração entre sistemas</h3><p>Ligamos o sistema que você já usa ao novo, por API oficial. Sem retrabalho manual e sem digitar a mesma coisa duas vezes.</p></article>
+<article class="card"><span class="tag">05 / migração</span><h3>Saída de planilhas</h3><p>Migramos planilhas e sistemas antigos com conferência linha a linha e período de uso paralelo antes de desligar o antigo.</p></article>
+<article class="card"><span class="tag">06 / suporte</span><h3>Sustentação mensal</h3><p>Correções, backup conferido e melhorias pequenas em pacote mensal fechado. Chamado com prazo de resposta em contrato.</p></article>
+</div></div></section>
+
+<section id="processo" style="background:#060c15"><div class="wrap"><p class="kicker">// processo</p><h2>Do diagnóstico à entrega em 4 passos</h2>
+<div class="steps">
+<div class="step"><b>passo_1</b><h3>Diagnóstico</h3><p>Uma semana observando a operação e ouvindo quem usa. Saímos com escopo escrito e preço fechado.</p></div>
+<div class="step"><b>passo_2</b><h3>Protótipo clicável</h3><p>Você testa as telas principais com dados de exemplo antes de qualquer linha do sistema final.</p></div>
+<div class="step"><b>passo_3</b><h3>Construção em ciclos</h3><p>Entregas a cada duas semanas, em ambiente de teste, com lista do que foi feito e do que falta.</p></div>
+<div class="step"><b>passo_4</b><h3>Virada acompanhada</h3><p>Treinamento da equipe, uso paralelo por 15 dias e suporte reforçado no primeiro mês.</p></div>
+</div></div></section>
+
+<section id="resultados"><div class="wrap">
+<div class="stats"><div class="stat"><b>38</b><span>sistemas entregues desde 2018</span></div><div class="stat"><b>97%</b><span>entregas na data do contrato</span></div><div class="stat"><b>12h</b><span>prazo máximo de resposta no suporte</span></div><div class="stat"><b>0</b><span>projetos abandonados no meio</span></div></div>
+<p class="quote" style="margin-top:46px">“Saímos de 5 planilhas para um sistema só. O fechamento do mês, que levava 3 dias, hoje leva uma tarde.”</p>
+<p style="color:#7d97ad">Fernanda L., gerente de operações, depoimento fictício para demonstração.</p>
+</div></section>
+
+<section id="contato"><div class="wrap"><div class="cta">
+<div><p class="kicker">// contato</p><h2>Conte onde o trabalho trava</h2><p style="color:#9db8cf">O diagnóstico dura uma semana e não custa nada. Você recebe um documento com o problema mapeado, a proposta de escopo e o preço fechado, mesmo que decida não fazer com a gente.</p><p style="color:#9db8cf">Av. Fictícia, 900, Florianópolis SC<br>contato@nexolabs.example<br>Seg a sex, 9h às 18h</p></div>
+<form id="form"><label for="n">Nome e empresa</label><input id="n" required autocomplete="name"><label for="a">Área do problema</label><select id="a"><option>Pedidos e vendas</option><option>Estoque</option><option>Atendimento</option><option>Financeiro</option><option>Outro</option></select><label for="m">Descreva em poucas linhas</label><textarea id="m" rows="3" placeholder="O que sua equipe faz hoje na mão"></textarea><p><button class="btn" type="submit" style="width:100%">Solicitar diagnóstico</button></p><p id="ok" role="status" style="color:#22d3ee;font-weight:600"></p></form>
+</div></div></section>
+<footer><span>Nexo Labs. Empresa fictícia, site demonstrativo SatoTech Motion Lab</span><span><a href="../index.html" style="color:inherit">Voltar ao catálogo</a> · Motion. Design. Experience.</span></footer>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Partículas discretas em canvas 2D
+(function(){if(reduced)return;const c=document.getElementById('particles'),x=c.getContext('2d');let w,h,pts=[],raf;
+function size(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;pts=Array.from({length:Math.min(55,Math.floor(w/22))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6}));}
+size();addEventListener('resize',size);
+(function loop(){x.clearRect(0,0,w,h);x.fillStyle='rgba(34,211,238,.7)';pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();});for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){x.strokeStyle='rgba(34,211,238,'+(0.14*(1-d/110))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}raf=requestAnimationFrame(loop);})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);});
+})();
+// Typewriter curto
+(function(){const el=document.getElementById('type'),out=document.getElementById('term-out');const txt='deploy --projeto piloto --ambiente teste';if(reduced){el.textContent=txt;out.textContent='ok: piloto no ar, 0 erros, tempo 1,8s';return;}let i=0;const iv=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(iv);setTimeout(()=>out.textContent='ok: piloto no ar, 0 erros, tempo 1,8s',350);}},42);})();
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Pedido registrado nesta demonstração. Nenhum dado foi enviado.';e.target.reset();});
+</script>
+</body>
+</html>
