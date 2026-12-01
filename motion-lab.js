@@ -320,7 +320,7 @@ const DEMOS={
  const onMove=e=>{const p=ptFromEvent(e),now=performance.now();const dx=p.x-lastX,dy=p.y-lastY;if(Math.sqrt(dx*dx+dy*dy)>0.045||now-lastT>140){addTear(p.x,p.y,false);lastX=p.x;lastY=p.y;lastT=now;}};
  const onDown=e=>{const p=ptFromEvent(e);addTear(p.x,p.y,true);};
  on(stage,'pointermove',onMove);on(stage,'touchmove',onMove);on(stage,'mousedown',onDown);on(stage,'touchstart',onDown);
- txt('<p style="letter-spacing:.28em;text-shadow:0 2px 10px #000">WEBGL · MOVA / TOQUE · CLIQUE = RASGO MAIOR</p>');
+ /* Sem legenda HTML: a instrucao ja esta na textura da capa (Mova o cursor. Rasgue a capa.) e a legenda centralizada sobrepunha esse texto. */
  addTear(0.5,0.48,false); // seed inicial para a demo nao abrir "fechada"
  loop((t)=>{const now=(t-t0)/1000;for(let i=tears.length-1;i>=0;i--){if(now-tears[i].birth>tears[i].life)tears.splice(i,1);}
    const flat=new Float32Array(64);tears.forEach((tr,i)=>{const age=now-tr.birth;const fade=age<0.25?age/0.25:Math.max(0,1-Math.pow(Math.max(0,(age-0.4))/(tr.life-0.4),1.6));flat[i*4]=tr.x;flat[i*4+1]=tr.y;flat[i*4+2]=tr.r*(1+age*0.06);flat[i*4+3]=Math.max(0,Math.min(1,fade));});
