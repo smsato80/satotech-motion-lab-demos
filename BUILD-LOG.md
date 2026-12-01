@@ -86,3 +86,64 @@ Escopo respeitado: somente `app/motion-lab.js`, `app/motion-lab.css`, `app/index
 
 ### NÃO VERIFICADO
 - Compilação real do shader e renderização WebGL num navegador (sem browser nesta sessão de subagente): conferir no Chrome — abrir ML-001, mover/clicar, verificar rasgos com borda irregular, fade, console limpo; testar fallback removendo WebGL (flag) e `prefers-reduced-motion` emulado; conferir 360px/390px sem overflow e troca de tema persistindo após reload.
+
+---
+
+## Templates — Rodada de Correção (auditoria independente, itens 13 a 16)
+
+Escopo respeitado: somente `app/templates/*.html` (tecnologia, veiculos, imobiliaria, arquitetura). Identidades e funcionalidades existentes preservadas. Nada publicado.
+
+### EXECUTADO
+- **Item 13, tecnologia.html (partículas e visibilitychange):** o loop era anônimo e o `visibilitychange` só cancelava o rAF ao esconder, sem nunca retomar (congelava) e sem proteção contra loops duplicados. Reestruturado: `start()`/`stop()` com flag `running` (start repetido é no-op, sem duplicar loop), relógio interno `lastTs` zerado na retomada (sem salto de tempo) e movimento escalado por `dt` real (passo proporcional a dt/16, com teto de 50ms). Ao voltar à aba, retoma limpo de onde parou.
+- **Item 14, veiculos.html (validação do simulador):** formulário com `novalidate` e validação JS própria. Valor do carro: obrigatório e maior que zero. Entrada: obrigatória (0 permitido), não negativa e menor que o valor do carro. Prazo: inteiro entre 1 e 84 meses. Erro em PT-BR junto ao campo (`role="alert"`, `aria-invalid`, `aria-describedby`), cálculo só roda com tudo válido e resultado formatado em BRL (parcela e valor financiado). Erros limpam ao corrigir o campo.
+- **Item 15, imobiliaria.html (filtro real):** os 6 cards ganharam `data-tipo`, `data-suites` e `data-bairro` coerentes com o texto visível. A busca do hero agora tem opção "todos" em tipo e suítes, e o submit filtra de verdade (tipo exato, suítes mínimas, bairro por texto parcial normalizado sem acento e sem caixa). Contador de resultados (`#contagem` e `#busca-ok`), estado vazio amigável com botão "Limpar filtros" que restaura a vitrine completa.
+- **Item 16, arquitetura.html (hero WebGL):** canvas `#heroGL` sobre o hero com implementação original no próprio arquivo, técnica equivalente à ML-001: duas texturas procedurais do template (base mineral escura com colunas; camada dourada "Casa Serra"), fragment shader com fila de 12 rasgos, borda irregular por ruído de valor, brilho dourado no anel, rasgos por movimento (amostragem por distância/tempo) e clique (maior e mais duradouro), rasgo inicial equivalente ao círculo do fallback. Compilação de cada shader (`COMPILE_STATUS`) e link do programa (`LINK_STATUS`) validados antes de usar; pausa fora da viewport (IntersectionObserver) e com aba oculta. Falha em qualquer etapa (sem contexto, shader ou link) remove o canvas e ativa o fallback CSS idêntico ao anterior (máscara circular via `--mx`/`--my`). `prefers-reduced-motion`: WebGL nem inicializa e o CSS estático atual é mantido.
+
+### TESTADO (Playwright, Chromium headless de /tmp/mltest, servidor local)
+- Sintaxe: scripts inline dos 4 templates extraídos e validados com `new Function` no Node, sem erro.
+- Abertura dos 4 templates: **0 pageerrors** em cada um.
+- Imobiliária: vitrine 6 → filtro Tipo=Casa → **3** (contador "3 imóveis encontrados na vitrine"); bairro "SÉRRA" (acento e caixa diferentes) → **1** (Casa Jardim, Alto da Serra); Suítes=5+ → **1** (Casa Lago); bairro inexistente → **0** com estado vazio visível; botão Limpar → **6** de volta.
+- Veículos: dados padrão válidos → "Parcela estimada: R$ 3.789,68 em 36x, financiando R$ 105.000,00 (demonstração)"; entrada vazia → erro "Informe o valor da entrada (pode ser 0)." e cálculo bloqueado; entrada R$ 200.000 (> valor) → erro "A entrada precisa ser menor que o valor do carro."; valor 0 → erro "O valor do carro precisa ser maior que zero."
+- Arquitetura WebGL: canvas presente (1280×828), classe `gl-on` ativa (prova de que shader compilou e linkou; senão teria caído no fallback), `.hero-reveal` oculto, 0 pageerrors; captura visual com rasgo dourado de borda irregular em `reports/amostras/shot-arquitetura-webgl.png`.
+- Arquitetura fallback (Chromium com `--disable-webgl`): canvas removido do DOM, `gl-on` ausente, reveal CSS visível com `clip-path: circle(150px at 70% 40%)`, mover o cursor atualizou `--mx/--my` (54.69%/40.75%), 0 pageerrors.
+- Tecnologia: leitura de pixels do canvas de partículas antes e depois de simular `visibilitychange` (hidden→visible): **6.124 px antes, 5.748 px depois**, partículas vivas após o retorno, sem congelar e sem disparar.
+
+### NÃO VERIFICADO
+- Firefox e WebKit (rodada executada só em Chromium, conforme o escopo desta tarefa).
+- `prefers-reduced-motion` emulado nos 4 templates nesta rodada (o código de reduced-motion existente foi preservado e o WebGL da arquitetura é desligado nessa condição, mas a emulação visual fica para a rodada completa do pai).
+
+
+---
+
+## Rodada de Correção (auditoria externa) — motor e catálogo
+
+Escopo: `motion-lab.js`, `motion-lab.css`, `index.html`, `catalog.js` (templates fora do escopo). Testes em Playwright (Chromium headless shell, /tmp/mltest) servindo o app por `python3 -m http.server 8792`. Scripts: `correcao.js`, `reteste.js`, `fallback.js`.
+
+### Correções aplicadas (item → solução)
+1. **ML-022 (DOM)**: demo reescrita. O painel do menu é criado e anexado diretamente ao palco (`stage.appendChild` na criação, sem mover nós entre contêineres), abre/fecha por classe `open`, links com stagger por `transition-delay`, foco vai ao Fechar e volta ao Abrir.
+2. **Copiar código**: novo gerador `buildStandalone()` monta um HTML completo e autônomo por demo: runtime serializado (`saRuntime` via toString) + helpers WebGL serializados (`compileProgram`, `setupQuad`, `glCleanup`, `glFallback`, `startShaderDemo`, `GL_VS`) + CSS standalone + o código-fonte real da demo (`DEMOS[id].toString()`), com sliders funcionais no arquivo gerado.
+3. **ML-025 (arraste)**: arraste real por Pointer Events com `setPointerCapture`, posição por `transform: translateX`, clamp nas bordas, velocidade por dx/dt e inércia por rAF próprio (decaimento 0.94, multiplicada pela intensidade), `touch-action: pan-y`, cleanup cancela a inércia.
+4. **WebGL validação**: `compileProgram()` confere `COMPILE_STATUS` por shader e `LINK_STATUS` do programa; em falha, registra `console.warn` com o info log, apaga shader/programa e a demo cai para o fallback (CSS na ML-001, visual estático nas demais via `glFallback`). Usado por ML-001 e ML-031 a ML-035.
+5. **Smoothstep invertido**: ML-001 corrigida para `1.0 - smoothstep(edge-0.035, edge, d)` e anel para `1.0 - smoothstep(0.0, 0.028, ...)`; grep confirma nenhum smoothstep invertido restante; shaders novos escritos só com limites crescentes.
+6. **Sliders reais**: cada ficha declara `controls` (`speed+intensity`, `speed`, `intensity`, `none`). Slider não aplicável é desabilitado com nota visível (`#sliderNote`). Demos CSS (ML-010, ML-018, ML-019, ML-028) recebem `animation-duration` recalculada (base/velocidade) sem reiniciar; demais demos leem `opts()` ao vivo ou reiniciam com debounce de 140ms.
+7. **ML-013 (spotlight)**: camadas reestruturadas: conteúdo base claro z-index 1; véu absoluto inset 0, z-index 2, `pointer-events: none`, gradiente radial transparente até 70% do raio (texto 100% legível dentro do facho) e rgba(5,5,8,.93) em 110%; rótulo z-index 3. Sem texto duplicado; véu contido pelo `overflow: hidden` do palco.
+8. **Temporizadores únicos**: ML-017, ML-020 e ML-023 ganharam guarda de instância (novo acionamento cancela o anterior e reinicia do zero) e o cleanup ao fechar limpa todos os intervalos.
+9. **Reset de palco**: `resetStage()` remove o atributo `style` inteiro, restaura `className = 'stage'` e limpa o conteúdo a cada abertura/troca de demo; nada vaza entre demos (ML-013 → ML-002 verificado).
+10. **Clipboard honesto**: `copyText()` só anuncia sucesso após a Promise do `clipboard.writeText` resolver; em falha, mostra textarea com o conteúdo selecionado para cópia manual (com tentativa de `execCommand` anunciada como método alternativo). Sem sucesso falso.
+11. **Modal acessível**: Escape fecha; ao abrir, foco vai para o botão Fechar; ao fechar, foco retorna ao botão "Abrir demo" de origem; armadilha de foco no Tab (circula entre os focáveis do modal); `aria-labelledby`, `aria-label` em fechar/sliders/palco e `role="status"` na mensagem de cópia.
+12. **prefers-reduced-motion**: `loop()` central não agenda rAF com a preferência ativa (desenha um único quadro); ML-001 mantém camada estática; ML-011 desenha trilha estática pré-gerada; ML-016 renderiza letras visíveis sem animação; ML-017 exibe o texto final direto; demos WebGL novas desenham um quadro único em t fixo; CSS para marquee/cubo/gradiente com `animation: none`.
+13. **Loop sem silenciar erro**: o `catch` do loop registra o primeiro erro com `console.error` (uma vez) e continua; cleanups registram falhas com `console.error`/`console.warn` em vez de engolir.
+17. **Prompts**: os 35 prompts do `catalog.js` foram reescritos, um por demo, com tecnologia, parâmetros numéricos, gatilhos, fallback e critério de aceite específicos (verificado: 35 prompts únicos, nenhum texto repetido).
+18. **Cinco WebGL reais novas (ML-031 a ML-035)**: ripple de distorção em textura procedural (ML-031), flow field FBM em fragment puro (ML-032), plasma por soma de senos (ML-033), esfera Fresnel analítica com luz animada e por cursor (ML-034) e túnel polar em profundidade com parallax de mouse (ML-035). Todas via `startShaderDemo` com validação de shader, fallback sem WebGL e quadro estático em reduced-motion. Catálogo e contadores atualizados: **35 animações** (WebGL: 10).
+
+### Evidências de teste (Playwright/Chromium)
+- `correcao.js` (rodada inicial): **27/35 PASS**. Falhas: standalone ML-001/ML-031 (`compileProgram`/`startShaderDemo is not defined` — helpers fora do runtime serializado) e leitura de pixels WebGL zerada (artefato do teste: `readPixels` sem `preserveDrawingBuffer` após composição).
+- Correção do gerador (serializar também os helpers WebGL) + teste de desenho por screenshot: `reteste.js` **10/10 PASS** — standalone ML-001, ML-031, ML-032 e ML-035 executam com canvas e sem pageerror; ML-001 e ML-031 a ML-035 desenham de fato (cores distintas na região central do palco: 804 a 6.530; pixels claros: 9.804 a 20.900).
+- `fallback.js` **6/6 PASS**: com `--disable-webgl`, ML-001 cai para o fallback CSS e ML-032 mostra o fallback estático, sem pageerror; standalone ML-032 com shader corrompido de propósito aciona o fallback "SHADER NÃO COMPILOU" e registra `console.warn` com o info log do GLSL, sem pageerror; Tab no último elemento focável do modal retorna o foco ao botão Fechar.
+- Demais verificações da rodada inicial (todas PASS): 35 cards e contador "35 de 35"; sweep das 35 demos abrindo sem pageerror e com conteúdo; ML-022 abre dentro do palco, foca o Fechar e fecha; ML-025 move −348px no arraste, mantém inércia e para na borda; palco limpo após ML-013; ML-002 com os dois sliders desabilitados e nota; ML-018 com velocidade ativa e marquee mudando de 12s para 4.8s ao slider 2.5; ML-023 com duplo clique a 20% após restart (sem temporizadores simultâneos) e término em 100%; ML-017 resolve para SATOTECH após 3 cliques; Escape fecha o modal e o foco volta ao botão de origem; clipboard gera HTML autônomo de 5.471 a 13.237 caracteres começando com `<!doctype html>`; reduced-motion: ML-017 direto no texto final, ML-011 estático com 2.893 pixels verdes idênticos em duas leituras, ML-032 com quadro único sem pageerror.
+- `node --check` aprovado em `motion-lab.js` e `catalog.js`.
+
+### NÃO VERIFICADO nesta rodada
+- Firefox e WebKit (escopo do pai).
+- Lighthouse e resoluções completas (escopo do pai).
+- Nada foi publicado nesta rodada.

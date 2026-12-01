@@ -83,11 +83,17 @@ footer{padding:30px 5vw;border-top:1px solid #12293a;color:#7d97ad;font-size:13p
 <script>
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Partículas discretas em canvas 2D
-(function(){if(reduced)return;const c=document.getElementById('particles'),x=c.getContext('2d');let w,h,pts=[],raf;
+(function(){if(reduced)return;const c=document.getElementById('particles'),x=c.getContext('2d');let w,h,pts=[];
 function size(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;pts=Array.from({length:Math.min(55,Math.floor(w/22))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6}));}
 size();addEventListener('resize',size);
-(function loop(){x.clearRect(0,0,w,h);x.fillStyle='rgba(34,211,238,.7)';pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();});for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){x.strokeStyle='rgba(34,211,238,'+(0.14*(1-d/110))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}raf=requestAnimationFrame(loop);})();
-document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);});
+// Loop com pausa/retomada limpa: ao esconder a aba, cancela o rAF; ao voltar,
+// reinicia sem salto de tempo (relógio interno zerado) e sem duplicar loops.
+let running=false,rafId=null,lastTs=0;
+function frame(ts){if(!running)return;const dt=lastTs?Math.min(ts-lastTs,50):16;lastTs=ts;const step=dt/16;x.clearRect(0,0,w,h);x.fillStyle='rgba(34,211,238,.7)';pts.forEach(p=>{p.x+=p.vx*step;p.y+=p.vy*step;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();});for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){x.strokeStyle='rgba(34,211,238,'+(0.14*(1-d/110))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}rafId=requestAnimationFrame(frame);}
+function start(){if(running)return;running=true;lastTs=0;rafId=requestAnimationFrame(frame);}
+function stop(){running=false;if(rafId!==null)cancelAnimationFrame(rafId);rafId=null;}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
+if(!document.hidden)start();
 })();
 // Typewriter curto
 (function(){const el=document.getElementById('type'),out=document.getElementById('term-out');const txt='deploy --projeto piloto --ambiente teste';if(reduced){el.textContent=txt;out.textContent='ok: piloto no ar, 0 erros, tempo 1,8s';return;}let i=0;const iv=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(iv);setTimeout(()=>out.textContent='ok: piloto no ar, 0 erros, tempo 1,8s',350);}},42);})();

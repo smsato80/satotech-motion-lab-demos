@@ -9,10 +9,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "medio",
     "complexity": "media",
+    "controls": "speed+intensity",
     "description": "Duas camadas em WebGL: capa escura SatoTech sobre cena viva verde. O movimento do cursor/clique cria rasgos com borda irregular por ruido no fragment shader, que persistem e desvanecem. Fallback CSS sem WebGL e camada estatica com prefers-reduced-motion.",
     "inspiration": "https://arqglobal.vercel.app/",
-    "prompt": "Crie o efeito original SatoTech 'Rasgo WebGL' (ML-001 v2): canvas WebGL1 em tela cheia, duas texturas procedurais geradas em Canvas 2D (capa escura com tipografia SatoTech por cima; cena abstrata verde SatoTech por baixo), fila de ate 16 rasgos {x, y, raio, nascimento} alimentando uniform vec4 u_tears[16], uniform de tempo, borda do rasgo perturbada por ruido de valor (hash/noise) no fragment shader com smoothstep, clique cria rasgo maior e mais duradouro, toque suportado, intensidade controla o raio, velocidade controla o tempo do shader. Fallbacks: sem WebGL usar mascara circular CSS; prefers-reduced-motion mostra a camada de baixo estatica. Limpeza total de texturas, buffer, programa e contexto ao fechar. (Prompt SatoTech ML-001 v2)",
-    "code": "/* ML-001 v2 Rasgo WebGL — Shader Reveal — SatoTech Motion Lab — MIT */\n/* Implementacao original em app/motion-lab.js: demo ML-001 (WebGL1 + GLSL proprio, texturas procedurais) */"
+    "prompt": "Implemente o 'Rasgo WebGL' em WebGL1 puro (sem biblioteca): quad fullscreen, duas texturas procedurais geradas em Canvas 2D 1024x640 (capa escura #0F1115 com tipografia por cima; cena verde #00A651/#00C853/#00796B por baixo). Fragment shader com uniform vec4 u_tears[16] {x, y, raio, alpha}, uniform float u_time e u_intensity; cada rasgo nasce no pointermove (raio 0.13, vida 2.8s) e no clique (raio 0.24, vida 5.2s), com borda perturbada por ruido de valor de 2 oitavas e anel de brilho verde. Revelacao calculada com 1.0 - smoothstep(edge-0.035, edge, dist) (nunca smoothstep invertido). Valide COMPILE_STATUS e LINK_STATUS; se falhar, apague recursos e caia para mascara circular CSS. Velocidade escala u_time; intensidade escala raio e brilho. prefers-reduced-motion: mostrar a camada de baixo estatica. Aceite: rasgo segue o cursor sem erro de console, fallback dispara com WebGL desabilitado, cleanup libera texturas, buffer, programa e contexto.",
+    "code": "/* ML-001 Rasgo WebGL — SatoTech Motion Lab — MIT (use o botão Copiar código para o HTML autônomo completo) */"
   },
   {
     "id": "ML-002",
@@ -24,10 +25,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "none",
     "description": "Imagem revelada por clip-path conforme progresso de scroll interno da demo.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Clip-Path Scroll Reveal' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-002)",
-    "code": "/* ML-002 Clip-Path Scroll Reveal — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo002 */"
+    "prompt": "Implemente um reveal por clip-path controlado por um range interno de 0 a 100: a cena (div 100% x 180px, gradiente #00A651 para #111, texto centralizado) recebe clip-path: inset(0 X% 0 0), onde X = 100 - valor do range, atualizado no evento input sem rAF. Sem bibliotecas, sem scroll da pagina. Controles globais de velocidade/intensidade nao se aplicam (declarar controls: none e desabilitar os sliders). prefers-reduced-motion: manter o controle manual, que ja e estatico. Aceite: arrastar o range revela e esconde a cena proporcionalmente, sem erro de console.",
+    "code": "/* ML-002 Clip-Path Scroll Reveal — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-003",
@@ -39,10 +41,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "medio",
     "complexity": "media",
+    "controls": "speed+intensity",
     "description": "Distorção líquida simulada em canvas com ondas que deformam faixas da imagem procedural.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Liquid Distortion Canvas' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-003)",
-    "code": "/* ML-003 Liquid Distortion Canvas — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo003 */"
+    "prompt": "Implemente distorcao liquida em Canvas 2D puro: 28 faixas horizontais preenchidas com hsl(35+i*4, 60%, 30+i%), cada faixa desenhada como caminho senoidal y + sin(px*0.02 + t + i) * 8 * intensidade, passo de 8px, via requestAnimationFrame unico. t avanca 0.03 * velocidade por quadro. Sem imagens externas, sem WebGL. prefers-reduced-motion: desenhar um unico quadro estatico (t=0). Cleanup cancela o rAF ao fechar. Aceite: faixas ondulam continuamente a 60fps em desktop, amplitude responde ao slider de intensidade na hora, fase responde a velocidade.",
+    "code": "/* ML-003 Liquid Distortion Canvas — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-004",
@@ -54,10 +57,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed+intensity",
     "description": "Painéis divididos que se abrem revelando a cena ao passar o cursor ou tocar.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Split Panels Reveal' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-004)",
-    "code": "/* ML-004 Split Panels Reveal — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo004 */"
+    "prompt": "Implemente 4 paineis flex lado a lado (flex: 1, cores #00A651, #333, #00796B, #111, altura 200px). No mouseenter/touchstart, o painel ativo vai para flex: 1 + 2 * intensidade com transition-duration de 0.6 / velocidade segundos; no mouseleave volta a flex: 1. JS puro com listeners removidos no cleanup; toque deve funcionar sem hover. Velocidade e intensidade sao lidos no momento do evento (nao cachear). Aceite: painel abre e fecha suavemente, os vizinhos encolhem proporcionalmente, sem layout shift fora do contêiner.",
+    "code": "/* ML-004 Split Panels Reveal — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-005",
@@ -69,10 +73,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed+intensity",
     "description": "Transição de blur intenso para nitidez com escala suave.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Blur to Sharp Reveal' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-005)",
-    "code": "/* ML-005 Blur to Sharp Reveal — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo005 */"
+    "prompt": "Implemente reveal blur-to-sharp em CSS puro: titulo de 44px comeca com filter: blur(18 * intensidade px) e transform: scale(1 + 0.15 * intensidade); botao 'Revelar' aplica blur(0) e scale(1) com transition de filter e transform durando 1.2 / velocidade segundos. Recalcular a transicao a cada clique usando os valores atuais dos sliders. Sem bibliotecas. Aceite: foco chega suave sem salto, texto final perfeitamente nitido, e repetir a demo (reabrir) restaura o estado borrado inicial.",
+    "code": "/* ML-005 Blur to Sharp Reveal — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-006",
@@ -84,10 +89,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "none",
     "description": "Três camadas com velocidades diferentes criando profundidade.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Parallax Multicamadas' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-006)",
-    "code": "/* ML-006 Parallax Multicamadas — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo006 */"
+    "prompt": "Implemente parallax de 3 camadas dentro de um palco de 220px com overflow hidden: cada camada tem data-l com fator 0.3, 0.7 e 1.4; um range interno de 0 a 100 desloca cada camada com transform: translateX(-valor * fator px) no evento input. Usar transform (nunca left/top) para nao gerar layout. Controles globais nao se aplicam (controls: none). Aceite: a camada frontal se move cerca de 4.6x mais que a de fundo, sem barras de rolagem e sem erro de console.",
+    "code": "/* ML-006 Parallax Multicamadas — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-007",
@@ -99,10 +105,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "none",
     "description": "Seção sticky com capítulos que trocam conforme rolagem interna.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Sticky Storytelling' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-007)",
-    "code": "/* ML-007 Sticky Storytelling — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo007 */"
+    "prompt": "Implemente storytelling com position: sticky puro: grade de 2 colunas (90px + 1fr), cartao sticky top: 10px a esquerda e 4 capitulos de 90px de altura a direita; o palco da demo rola internamente (overflow-y: auto). Ao trocar de demo, TODOS os estilos inline do palco devem ser restaurados (reset explicito de style e classes). Nenhum JS de animacao. Controles globais nao se aplicam (controls: none). Aceite: o cartao fica preso enquanto os capitulos passam, e abrir outra demo depois nao herda overflow nem fundo desta.",
+    "code": "/* ML-007 Sticky Storytelling — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-008",
@@ -114,10 +121,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "medio",
     "complexity": "media",
+    "controls": "none",
     "description": "Scroll vertical convertido em trilho horizontal.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Horizontal Scroll Drive' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-008)",
-    "code": "/* ML-008 Horizontal Scroll Drive — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo008 */"
+    "prompt": "Implemente trilho horizontal dirigido por range interno: 4 cenas de min-width 200px em flex com gap de 12px; o range de 0 a 100 aplica transform: translateX(-valor * 3 px) no trilho, com transition de transform de 0.2s para suavizar. JS puro, sem biblioteca de scroll. Controles globais nao se aplicam (controls: none). Aceite: o trilho percorre as 4 cenas sem vazar do palco (overflow hidden) e sem scroll horizontal da pagina.",
+    "code": "/* ML-008 Horizontal Scroll Drive — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-009",
@@ -129,10 +137,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "medio",
     "complexity": "media",
+    "controls": "none",
     "description": "Sequência procedural de frames controlada pelo slider/scroll.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Frame Sequence Scrub' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-009)",
-    "code": "/* ML-009 Frame Sequence Scrub — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo009 */"
+    "prompt": "Implemente scrub de sequencia em Canvas 2D: range interno de 0 a 59 frames; a cada input, desenhar quadrado #00A651 centrado, rotacionado frame * 0.1 rad e com lado 40 + frame * 3 px, mais o rotulo 'Frame N'. Desenho imediato no evento (sem rAF, sem preload de imagens: os frames sao procedurais). Controles globais nao se aplicam (controls: none). Aceite: arrastar o range percorre os 60 frames em ordem, sem flicker e sem erro de console.",
+    "code": "/* ML-009 Frame Sequence Scrub — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-010",
@@ -144,10 +153,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed",
     "description": "Barra de progresso com marquee sincronizado.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Progress Marquee Story' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-010)",
-    "code": "/* ML-010 Progress Marquee Story — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo010 */"
+    "prompt": "Implemente barra de progresso (div com width em % e transition de width 0.3s) dirigida por range interno, combinada com marquee CSS: trilha com animation mq linear infinite, keyframes translateX(0 -> -50%), duracao base de 12s. O slider global de velocidade deve ajustar animation-duration do marquee para 12 / velocidade segundos via JS (sem recarregar a demo); a intensidade nao se aplica (controls: speed). prefers-reduced-motion: marquee parado (animation: none). Aceite: progresso e marquee funcionam juntos, e mudar a velocidade acelera o marquee visivelmente na hora.",
+    "code": "/* ML-010 Progress Marquee Story — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-011",
@@ -159,10 +169,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "medio",
     "complexity": "media",
+    "controls": "speed+intensity",
     "description": "Partículas que nascem no cursor e desvanecem.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Particle Cursor Trail' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-011)",
-    "code": "/* ML-011 Particle Cursor Trail — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo011 */"
+    "prompt": "Implemente trilha de particulas em Canvas 2D: pointermove/pointerdown/touchmove nascem 3 * intensidade particulas na posicao do cursor (teto de 260 vivas), cada uma com velocidade aleatoria +-1.2, vida decaindo 0.016 por quadro e raio max(0.2, 6 * vida * intensidade) — nunca passar raio negativo para arc(). Sem movimento por 14 quadros, um emissor automatico orbita o centro gerando a trilha. Um unico rAF, cancelado no cleanup. prefers-reduced-motion: desenhar uma trilha estatica pre-gerada, sem loop. Aceite: particulas verdes #00C853 continuam nascendo apos 5 segundos paradas e seguindo o cursor, sem nenhum erro no console.",
+    "code": "/* ML-011 Particle Cursor Trail — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-012",
@@ -174,10 +185,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "intensity",
     "description": "Botão atraído magneticamente pelo cursor.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Magnetic Button' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-012)",
-    "code": "/* ML-012 Magnetic Button — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo012 */"
+    "prompt": "Implemente botao magnetico com Pointer Events: no pointermove sobre o palco, calcular dx/dy do cursor ao centro do botao e aplicar transform: translate(dx * 0.25 * intensidade, dy * 0.25 * intensidade) com transition de transform de 0.15s; no mouseleave do palco, zerar o transform. A velocidade global nao se aplica (controls: intensity). Sem bibliotecas. Aceite: o botao e atraido em direcao ao cursor com forca proporcional a intensidade e retorna ao centro ao sair, sem tremor.",
+    "code": "/* ML-012 Magnetic Button — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-013",
@@ -189,10 +201,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "intensity",
     "description": "Spotlight radial que segue o cursor revelando texto.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Cursor Spotlight' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-013)",
-    "code": "/* ML-013 Cursor Spotlight — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo013 */"
+    "prompt": "Implemente spotlight com camadas explicitas: (1) conteudo base em texto claro #F5F7F9, z-index 1; (2) veu absoluto inset 0, z-index 2, pointer-events none, com background radial-gradient centrado no cursor: transparente ate 70% do raio R e rgba(5,5,8,.93) em 110% de R, onde R = 150 * intensidade px; (3) rotulo de instrucao z-index 3, fora do veu. O veu fica contido pelo overflow hidden do palco e nunca cobre controles do modal. Atualizar o gradiente no pointermove/touchmove com as coordenadas relativas ao palco. Sem duplicar o texto. A velocidade nao se aplica (controls: intensity). Aceite: dentro do facho o texto esta 100% legivel, fora dele a cena escurece, e o palco da proxima demo abre limpo.",
+    "code": "/* ML-013 Cursor Spotlight — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-014",
@@ -204,10 +217,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed+intensity",
     "description": "Ondas expansivas a cada clique/toque.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Ripple Click' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-014)",
-    "code": "/* ML-014 Ripple Click — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo014 */"
+    "prompt": "Implemente ripple de clique em JS puro: a cada click no palco, criar um span circular de 20px com borda de 3px #00A651 na posicao do clique e, no proximo rAF, expandir para 180 * intensidade px com transition de 0.7 / velocidade segundos ate opacity 0, removendo o no com setTimeout registrado no cleanup. Multiplos cliques geram ripples independentes. Aceite: ripple nasce exatamente no ponto clicado, expande e some sem deixar nos no DOM, e fechar a demo nao deixa timers pendentes.",
+    "code": "/* ML-014 Ripple Click — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-015",
@@ -219,10 +233,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed+intensity",
     "description": "Letras que escalam e distorcem perto do cursor.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Cursor Scale Distortion' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-015)",
-    "code": "/* ML-015 Cursor Scale Distortion — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo015 */"
+    "prompt": "Implemente distorcao de letras: a palavra DISTORCER e dividida em spans inline-block; no mouseenter de cada letra, aplicar transform: scale(1.6 * intensidade) rotate(-8deg) com transition-duration de 0.15 / velocidade segundos; no mouseleave, limpar o transform. Ler velocidade e intensidade no momento do evento. Sem bibliotecas. Aceite: cada letra reage individualmente ao passar o cursor e volta ao normal, sem deslocar as vizinhas de forma permanente.",
+    "code": "/* ML-015 Cursor Scale Distortion — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-016",
@@ -234,10 +249,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed",
     "description": "Texto dividido em letras com reveal escalonado.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Split Text Reveal' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-016)",
-    "code": "/* ML-016 Split Text Reveal — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo016 */"
+    "prompt": "Implemente split text reveal: a palavra REVELAR vira spans inline-block com opacity 0 e translateY(30px), animados por @keyframes up (para opacity 1 e transform none) com duracao 0.6s e delay de i * 0.09 / velocidade segundos por letra, fill forwards. A intensidade nao se aplica (controls: speed). prefers-reduced-motion: renderizar as letras ja visiveis, sem animacao e sem opacity 0 (o texto nunca pode ficar invisivel). Aceite: letras sobem em cascata e terminam todas visiveis; com reduced motion, a palavra aparece completa de imediato.",
+    "code": "/* ML-016 Split Text Reveal — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-017",
@@ -249,10 +265,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed",
     "description": "Embaralhamento de caracteres resolvendo para a frase final.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Text Scramble' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-017)",
-    "code": "/* ML-017 Text Scramble — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo017 */"
+    "prompt": "Implemente text scramble com setInterval de 50 / velocidade ms: a cada tick, revelar 0.5 caractere a mais da palavra SATOTECH e preencher o restante com glifos aleatorios de 'ABCDEF0123456789#', ate resolver por completo. Obrigatorio: guarda de instancia — novo clique em Embaralhar cancela o intervalo anterior antes de criar outro, e o cleanup ao fechar limpa o intervalo ativo. A intensidade nao se aplica (controls: speed). prefers-reduced-motion: exibir direto o texto final, sem embaralhar. Aceite: clicar 3 vezes seguidas nao acelera a animacao (um unico temporizador) e o texto final e sempre SATOTECH.",
+    "code": "/* ML-017 Text Scramble — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-018",
@@ -264,10 +281,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed",
     "description": "Marquee infinito cinético com duas direções.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Kinetic Marquee Infinito' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-018)",
-    "code": "/* ML-018 Kinetic Marquee Infinito — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo018 */"
+    "prompt": "Implemente marquee cinetico CSS com duas trilhas: linha principal de 44px em caixa alta e linha secundaria de 22px com animation-direction: reverse, ambas com @keyframes de translateX(0 -> -50%) e conteudo duplicado para loop continuo, duracao base de 12s. O slider global de velocidade ajusta animation-duration para 12 / velocidade segundos via JS, sem reiniciar a demo; intensidade nao se aplica (controls: speed). prefers-reduced-motion: animation none nas duas trilhas. Aceite: loop sem salto visivel, direcoes opostas, e a velocidade muda na hora ao arrastar o slider.",
+    "code": "/* ML-018 Kinetic Marquee Infinito — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-019",
@@ -279,10 +297,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed",
     "description": "Gradiente animado percorrendo a tipografia.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Animated Gradient Text' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-019)",
-    "code": "/* ML-019 Animated Gradient Text — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo019 */"
+    "prompt": "Implemente texto com gradiente animado em CSS puro: linear-gradient de 90deg (#00A651, #00c2a8, #2196f3, #00A651) com background-size 300% 100%, background-clip: text e color transparent, animando background-position em 4s linear infinite. O slider global de velocidade ajusta animation-duration para 4 / velocidade segundos via JS; intensidade nao se aplica (controls: speed). Palco claro (classe light). prefers-reduced-motion: gradiente estatico (animation none) com o texto legivel. Aceite: o gradiente percorre o titulo continuamente e para sob reduced motion sem sumir.",
+    "code": "/* ML-019 Animated Gradient Text — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-020",
@@ -294,10 +313,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed",
     "description": "Contadores animados com morph de números e métricas.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Counter Morph' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-020)",
-    "code": "/* ML-020 Counter Morph — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo020 */"
+    "prompt": "Implemente 3 contadores (120 projetos, 98% satisfacao, 35 animacoes) com setInterval de 40 / velocidade ms e passo ceil(alvo / 40) ate travar no valor exato. Obrigatorio: guarda de temporizadores — clicar em Contar de novo cancela TODOS os intervalos anteriores e zera os numeros antes de recomecar; o cleanup ao fechar limpa todos. A intensidade nao se aplica (controls: speed). Aceite: cliques repetidos nunca aceleram a contagem, os 3 numeros terminam exatamente nos alvos, e fechar no meio nao deixa intervalo rodando.",
+    "code": "/* ML-020 Counter Morph — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-021",
@@ -309,10 +329,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed+intensity",
     "description": "Card premium com tilt 3D e brilho dinâmico.",
     "inspiration": "",
-    "prompt": "Crie um efeito original '3D Tilt Card' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-021)",
-    "code": "/* ML-021 3D Tilt Card — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo021 */"
+    "prompt": "Implemente card com tilt 3D: no pointermove sobre o card de 240x160px, normalizar a posicao do cursor para -0.5..0.5 e aplicar transform: perspective(600px) rotateY(x * 24 * intensidade deg) rotateX(-y * 24 * intensidade deg), com transition de transform de 0.15s; no mouseleave, limpar o transform. A velocidade entra como suavizacao da transicao quando a demo e reaberta com o slider alterado. Sem bibliotecas. Aceite: o card inclina seguindo o cursor nos dois eixos e volta reto ao sair, sem travar em angulo residual.",
+    "code": "/* ML-021 3D Tilt Card — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-022",
@@ -324,10 +345,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "medio",
     "complexity": "media",
+    "controls": "none",
     "description": "Menu fullscreen com links escalonados.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Fullscreen Animated Menu' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-022)",
-    "code": "/* ML-022 Fullscreen Animated Menu — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo022 */"
+    "prompt": "Implemente menu fullscreen DENTRO do palco: o botao 'Abrir menu fullscreen' e o painel do menu sao criados no mesmo fluxo da demo — o painel e um div irmao criado e anexado diretamente ao palco (position absolute, inset 0, z-index 6), nunca movido de um contêiner para outro. Abrir adiciona a classe open (display flex) e move o foco para o botao Fechar; os 3 links entram com opacity/translateY e transition-delay escalonado de 0s, 0.08s e 0.16s. Fechar remove a classe e devolve o foco ao botao Abrir. Links sao demonstrativos (preventDefault). Controles globais nao se aplicam (controls: none). Aceite: abrir e fechar funcionam sem nenhum erro de referencia no console, e o foco vai e volta corretamente.",
+    "code": "/* ML-022 Fullscreen Animated Menu — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-023",
@@ -339,10 +361,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed",
     "description": "Tela de carregamento cinematográfica com progresso.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Cinematic Loading Screen' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-023)",
-    "code": "/* ML-023 Cinematic Loading Screen — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo023 */"
+    "prompt": "Implemente tela de loading com barra de progresso: setInterval de 30 / velocidade ms somando 2% por tick ate 100%, atualizando width da barra e o texto de porcentagem juntos. Obrigatorio: guarda de instancia — clicar em Reproduzir durante uma execucao cancela o intervalo anterior, zera barra e texto e recomeca; ao chegar em 100% o intervalo se encerra sozinho; o cleanup ao fechar limpa o intervalo. A intensidade nao se aplica (controls: speed). Aceite: cliques repetidos nunca aceleram o progresso, a barra termina exatamente em 100% e para.",
+    "code": "/* ML-023 Cinematic Loading Screen — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-024",
@@ -354,10 +377,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed",
     "description": "Accordion suave com altura animada.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Animated Accordion' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-024)",
-    "code": "/* ML-024 Animated Accordion — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo024 */"
+    "prompt": "Implemente accordion de 3 itens com animacao por max-height: painel fechado com max-height 0 e overflow hidden; ao clicar no cabecalho, alternar entre 0 e 120px com transition-duration de 0.4 / velocidade segundos definida no momento do clique. Itens independentes (um nao fecha o outro). A intensidade nao se aplica (controls: speed). Palco claro (classe light). Sem bibliotecas. Aceite: abrir e fechar e suave, sem salto de layout, e cada painel responde ao proprio botao.",
+    "code": "/* ML-024 Animated Accordion — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-025",
@@ -369,10 +393,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "medio",
     "complexity": "media",
-    "description": "Vitrine arrastável horizontal com snap.",
+    "controls": "intensity",
+    "description": "Vitrine arrastável horizontal com inércia real por Pointer Events.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Draggable Showcase' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-025)",
-    "code": "/* ML-025 Draggable Showcase — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo025 */"
+    "prompt": "Implemente vitrine com arraste real por Pointer Events (sem depender de overflow-x): viewport com overflow hidden e trilho interno em flex (6 itens de 170px, gap 12px) movido por transform: translateX(pos). pointerdown captura o ponteiro (setPointerCapture) e registra inicio; pointermove atualiza pos com clamp entre -(scrollWidth - clientWidth) e 0 e calcula velocidade (dx/dt * 16); pointerup/pointercancel libera e dispara inercia via rAF proprio: pos += vel, vel *= 0.94, ate |vel| < 0.2, com clamp nas bordas. A intensidade multiplica a velocidade de saida da inercia; a velocidade global nao se aplica (controls: intensity). touch-action: pan-y para arrastar na horizontal sem bloquear o scroll vertical da pagina. Cleanup cancela o rAF de inercia. Aceite: arrastar com mouse e com toque move a vitrine, soltar continua o movimento com inercia e para nas bordas, sem erro de console.",
+    "code": "/* ML-025 Draggable Showcase — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-026",
@@ -384,10 +409,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "pesado",
     "complexity": "media",
+    "controls": "speed+intensity",
     "description": "Campo de partículas com projeção 3D em canvas.",
     "inspiration": "",
-    "prompt": "Crie um efeito original '3D Particles Field' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-026)",
-    "code": "/* ML-026 3D Particles Field — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo026 */"
+    "prompt": "Implemente campo de 160 particulas com projecao 3D em Canvas 2D: cada particula tem x, y em -1..1 e z em 0.3..2.3; a cada quadro o angulo avanca 0.008 * velocidade, aplica rotacao simplificada no plano x/z e projeta com escala 180 / (2 + z); o raio desenhado escala com intensidade (deslocamento horizontal * 120 * intensidade). Alpha por profundidade (0.9 - z * 0.25), cor #00A651. Um unico rAF com cleanup. prefers-reduced-motion: um unico quadro estatico. Aceite: o campo gira continuamente com sensacao de profundidade e sem erro de console.",
+    "code": "/* ML-026 3D Particles Field — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-027",
@@ -399,10 +425,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "medio",
     "complexity": "media",
+    "controls": "speed+intensity",
     "description": "Ondas senoidais sobrepostas estilo shader em Canvas 2D.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Sine Wave Shader-Like' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-027)",
-    "code": "/* ML-027 Sine Wave Shader-Like — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo027 */"
+    "prompt": "Implemente 5 ondas senoidais sobrepostas em Canvas 2D estilo shader: para cada onda k (0..4), cor hsl(200 + k*30, 80%, 60%), caminho com y = centro + sin(px * 0.015 + t + k) * 34 * intensidade * sin(k+1), passo de 4px; t avanca 0.04 * velocidade por quadro. Um unico rAF com cleanup. prefers-reduced-motion: um unico quadro estatico. Aceite: as ondas se cruzam fluidamente, a amplitude responde a intensidade e a fase a velocidade, sem erro de console.",
+    "code": "/* ML-027 Sine Wave Shader-Like — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-028",
@@ -414,10 +441,11 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "leve",
     "complexity": "baixa",
+    "controls": "speed",
     "description": "Cubo 3D puro em CSS com rotação interativa.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'CSS 3D Cube' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-028)",
-    "code": "/* ML-028 CSS 3D Cube — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo028 */"
+    "prompt": "Implemente cubo 3D em CSS puro: cena com perspective 600px, cubo de 120px com transform-style: preserve-3d e 6 faces posicionadas com rotate/translateZ(60px), animacao spin linear infinite de 8s (rotateX e rotateY 360deg). O slider global de velocidade ajusta animation-duration para 8 / velocidade segundos via JS; intensidade nao se aplica (controls: speed). Faces translucidas rgba(0,166,81,.35) com borda #00A651 e rotulo. prefers-reduced-motion: cubo parado (animation none) mostrando 3 faces. Aceite: rotacao continua sem tremor e sem JS de animacao.",
+    "code": "/* ML-028 CSS 3D Cube — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-029",
@@ -429,10 +457,11 @@ window.MOTION_CATALOG=[
     "mobile": false,
     "performance": "medio",
     "complexity": "media",
+    "controls": "speed+intensity",
     "description": "Globo de pontos rotativo projetado em canvas. Melhor em desktop.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Point Globe Canvas' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-029)",
-    "code": "/* ML-029 Point Globe Canvas — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo029 */"
+    "prompt": "Implemente globo de 260 pontos em Canvas 2D: distribuicao esferica por espiral de Fibonacci (theta = i * 2.4, phi = acos(1 - 2 * (i + 0.5) / 260)), raio 110 * intensidade, rotacao em torno do eixo Y avancando 0.01 * velocidade por quadro; desenhar so pontos com z > -0.4, com alpha 0.3 + z * 0.5 em verde SatoTech. Um unico rAF com cleanup. Declarar mobile: false (experiencia pensada para desktop). prefers-reduced-motion: um unico quadro estatico. Aceite: esfera legivel girando com frente e fundo diferenciados por alpha.",
+    "code": "/* ML-029 Point Globe Canvas — SatoTech Motion Lab — MIT */"
   },
   {
     "id": "ML-030",
@@ -444,9 +473,90 @@ window.MOTION_CATALOG=[
     "mobile": true,
     "performance": "medio",
     "complexity": "media",
+    "controls": "speed+intensity",
     "description": "Aurora boreal com gradientes animados e blur.",
     "inspiration": "",
-    "prompt": "Crie um efeito original 'Aurora Gradient' para hero premium, responsivo, com fallback prefers-reduced-motion, controles de velocidade e intensidade, sem dependências pesadas. (Prompt SatoTech ML-030)",
-    "code": "/* ML-030 Aurora Gradient — SatoTech Motion Lab — MIT */\n/* Implementação original em app/motion-lab.js: demo030 */"
+    "prompt": "Implemente aurora em Canvas 2D com 4 gradientes radiais sobrepostos: centros orbitando com sin(t + i), matizes hsl(140 + i*50 + t*20, 90%, 60%) e alpha de pico min(1, 0.5 * intensidade); t avanca 0.01 * velocidade por quadro e o fundo e limpo a cada quadro (sem rastro acumulado). Um unico rAF com cleanup. prefers-reduced-motion: um unico quadro estatico. Aceite: manchas de cor se movem lentamente como aurora, a intensidade muda o brilho visivelmente, sem erro de console.",
+    "code": "/* ML-030 Aurora Gradient — SatoTech Motion Lab — MIT */"
+  },
+  {
+    "id": "ML-031",
+    "name": "Ripple Distortion WebGL",
+    "category": "webgl",
+    "tech": "WebGL / GLSL",
+    "license": "MIT SatoTech",
+    "commercial": true,
+    "mobile": true,
+    "performance": "medio",
+    "complexity": "alta",
+    "controls": "speed+intensity",
+    "description": "Imagem procedural em textura WebGL que ondula em volta do cursor: ripple senoidal com decaimento exponencial pela distancia, mais uma ondulação ambiente no centro.",
+    "inspiration": "",
+    "prompt": "Implemente distorcao ripple em WebGL1 real: textura procedural 1024x640 desenhada em Canvas 2D (gradiente verde SatoTech, grade, circulos de luz, tipografia) enviada com texImage2D. Fragment shader recebe u_tex, u_time, u_mouse (coordenadas com Y invertido), u_intensity e u_res; o deslocamento de UV e dir * sin(dist * 36 - u_time * 5) * 0.012 * intensidade * exp(-dist * 2.6), com a distancia corrigida pelo aspecto, mais ondulacao ambiente de 0.004 em volta do centro. Valide COMPILE_STATUS e LINK_STATUS; sem WebGL ou com shader invalido, mostrar fallback estatico em gradiente CSS com aviso. Velocidade escala u_time. prefers-reduced-motion: desenhar um unico quadro. Aceite: a imagem ondula em volta do cursor sem deslocar as bordas para fora, sem erro de console, e o cleanup libera textura, buffer e programa.",
+    "code": "/* ML-031 Ripple Distortion WebGL — SatoTech Motion Lab — MIT */"
+  },
+  {
+    "id": "ML-032",
+    "name": "Flow Field Shader",
+    "category": "webgl",
+    "tech": "WebGL / GLSL",
+    "license": "MIT SatoTech",
+    "commercial": true,
+    "mobile": true,
+    "performance": "medio",
+    "complexity": "alta",
+    "controls": "speed+intensity",
+    "description": "Campo de fluxo procedural em fragment shader puro: ruído FBM de 5 oitavas advectado por um campo de vetores, na paleta verde SatoTech, com brilho que segue o cursor.",
+    "inspiration": "",
+    "prompt": "Implemente flow field em fragment shader puro (WebGL1, sem texturas): hash e noise de valor proprios, fbm de 5 oitavas; o campo de fluxo combina fbm(p + t) e fbm(p + (5.2, 1.3) - t) com t = u_time * 0.15, e a amostra final e fbm(p + fluxo * 1.5 * intensidade + (t, -t)). Paleta por smoothstep em ordem crescente: fundo #050f08 para verde #00A651 e pontos de luz #00D98C. Brilho adicional de cursor com 1.0 - smoothstep(0.0, 0.45, distancia) (nunca smoothstep invertido). Valide compilacao e link; fallback estatico CSS se falhar. Velocidade escala u_time. prefers-reduced-motion: um unico quadro em t fixo. Aceite: o padrao flui como correnteza continua, sem bandas nem erro de console.",
+    "code": "/* ML-032 Flow Field Shader — SatoTech Motion Lab — MIT */"
+  },
+  {
+    "id": "ML-033",
+    "name": "Plasma Aurora Shader",
+    "category": "webgl",
+    "tech": "WebGL / GLSL",
+    "license": "MIT SatoTech",
+    "commercial": true,
+    "mobile": true,
+    "performance": "leve",
+    "complexity": "media",
+    "controls": "speed+intensity",
+    "description": "Plasma clássico em fragment shader puro: soma de quatro senos (horizontal, vertical, diagonal e radial) mapeada para a paleta verde SatoTech, sem nenhuma textura.",
+    "inspiration": "",
+    "prompt": "Implemente plasma em fragment shader puro (WebGL1): v = sin(x * 3 + t) + sin(y * 4 - t * 1.3) + sin((x + y) * 2 + t * 0.7) + sin(distancia ao centro * 5 - t), com t = u_time * 0.6 e UV corrigido pelo aspecto; normalize v para 0..1 e mapeie com smoothstep crescentes para a paleta #03150a -> #00A651 -> #59F2A6, com o trecho claro multiplicado pela intensidade (limitada a 1.5). Sem texturas, sem geometria alem do quad. Valide compilacao e link; fallback estatico CSS se falhar. Velocidade escala u_time. prefers-reduced-motion: um unico quadro. Aceite: o plasma pulsa organicamente em tela cheia a 60fps, sem erro de console.",
+    "code": "/* ML-033 Plasma Aurora Shader — SatoTech Motion Lab — MIT */"
+  },
+  {
+    "id": "ML-034",
+    "name": "Fresnel Sphere WebGL",
+    "category": "webgl",
+    "tech": "WebGL / GLSL",
+    "license": "MIT SatoTech",
+    "commercial": true,
+    "mobile": true,
+    "performance": "leve",
+    "complexity": "alta",
+    "controls": "speed+intensity",
+    "description": "Esfera desenhada analiticamente no fragment shader: normal por raycast de disco, difusa animada, especular e anel de Fresnel verde cuja intensidade responde ao slider; o cursor move a luz.",
+    "inspiration": "",
+    "prompt": "Implemente esfera Fresnel em fragment shader puro (WebGL1): UV em -1..1 corrigido pelo aspecto; fora do disco (r2 > 1) desenhar o fundo em gradiente; dentro, z = sqrt(1 - r2) e normal = normalize(uv, z). Luz = mistura 50/50 entre direcao animada pelo tempo (cos(t * 0.7) * 0.8, 0.6, 0.8) e direcao do cursor; difusa de Lambert, especular de Blinn-Phong com expoente 48 e Fresnel pow(1 - z, 2.2) somado em verde (0.2, 1.0, 0.55) * intensidade. Valide compilacao e link; fallback estatico CSS se falhar. Velocidade escala a orbita da luz. prefers-reduced-motion: um unico quadro. Aceite: esfera com volume convincente, anel de Fresnel visivel nas bordas e luz seguindo o cursor, sem erro de console.",
+    "code": "/* ML-034 Fresnel Sphere WebGL — SatoTech Motion Lab — MIT */"
+  },
+  {
+    "id": "ML-035",
+    "name": "Depth Tunnel WebGL",
+    "category": "webgl",
+    "tech": "WebGL / GLSL",
+    "license": "MIT SatoTech",
+    "commercial": true,
+    "mobile": true,
+    "performance": "medio",
+    "complexity": "alta",
+    "controls": "speed+intensity",
+    "description": "Túnel infinito em fragment shader: coordenadas polares com profundidade 0.25/r geram anéis que avançam para o espectador, com segmentos angulares e parallax do centro pelo cursor.",
+    "inspiration": "",
+    "prompt": "Implemente tunel em fragment shader puro (WebGL1): coordenadas polares a partir do centro (atan e length, com r protegido por +0.001); profundidade = 0.25 / r + u_time * 0.6; aneis = 0.5 + 0.5 * sin(profundidade * 14) e segmentos = 0.5 + 0.5 * sin(angulo * 10 + u_time * 0.4); cor = mistura da paleta SatoTech por aneis * 0.7 + segmentos * 0.3, atenuada por smoothstep(0.0, 0.45, r) e com o centro protegido por smoothstep(0.0, 0.12, r). Parallax: deslocar o centro em (mouse - 0.5) * 0.15 * intensidade. Valide compilacao e link; fallback estatico CSS se falhar. Velocidade escala u_time. prefers-reduced-motion: um unico quadro. Aceite: sensacao continua de avanco pelo tunel, sem estouro no centro e sem erro de console.",
+    "code": "/* ML-035 Depth Tunnel WebGL — SatoTech Motion Lab — MIT */"
   }
 ];

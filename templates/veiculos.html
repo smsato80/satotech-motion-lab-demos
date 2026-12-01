@@ -37,6 +37,7 @@ section{padding:70px 5vw}.wrap{max-width:1180px;margin:0 auto}
 .quote{font-size:clamp(20px,3vw,28px);font-weight:600;max-width:800px}
 .cta{background:#111317;border:1px solid #26292f;padding:34px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
 label{display:block;font-size:13px;margin:12px 0 5px}input,select{width:100%;padding:12px;background:#0a0b0d;border:1px solid #33363d;color:#fff;font:inherit}
+.err{display:none;color:#ff7a72;font-size:13px;margin:5px 0 0}.err.on{display:block}input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#e10600;outline:1px solid #e10600}
 footer{padding:30px 5vw;border-top:1px solid #23262c;color:#9a9c96;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){nav{display:none}.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.cta{grid-template-columns:1fr;padding:22px}.car{flex-basis:262px}header .btn{padding:10px 12px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -79,7 +80,7 @@ footer{padding:30px 5vw;border-top:1px solid #23262c;color:#9a9c96;font-size:13p
 
 <section id="financiamento"><div class="wrap"><div class="cta">
 <div><p class="kicker">Financiamento</p><h2>Descubra sua parcela</h2><p style="color:#b9bab4">Trabalhamos com 4 bancos. A simulação sai em 10 minutos na loja ou pelo telefone, sem compromisso. Entrada a partir de 20% e prazo de até 60 meses.</p><p style="color:#b9bab4">Av. Fictícia, 1200, Campinas SP<br>Seg a sáb, 9h às 19h</p></div>
-<form id="form"><label for="v">Valor do carro (R$)</label><input id="v" type="number" value="150000" min="20000" step="1000"><label for="e">Entrada (R$)</label><input id="e" type="number" value="45000" min="0" step="1000"><label for="p">Prazo</label><select id="p"><option value="24">24 meses</option><option value="36" selected>36 meses</option><option value="48">48 meses</option><option value="60">60 meses</option></select><p><button class="btn" type="submit" style="width:100%">Calcular parcela estimada</button></p><p id="out" role="status" style="font-weight:700"></p><p style="font-size:12px;color:#8a8c86">Estimativa com taxa ilustrativa de 1,49% ao mês. Valor real depende de análise do banco.</p></form>
+<form id="form" novalidate><label for="v">Valor do carro (R$)</label><input id="v" type="number" value="150000" min="20000" step="1000" aria-describedby="err-v"><p class="err" id="err-v" role="alert"></p><label for="e">Entrada (R$)</label><input id="e" type="number" value="45000" min="0" step="1000" aria-describedby="err-e"><p class="err" id="err-e" role="alert"></p><label for="p">Prazo</label><select id="p" aria-describedby="err-p"><option value="24">24 meses</option><option value="36" selected>36 meses</option><option value="48">48 meses</option><option value="60">60 meses</option></select><p class="err" id="err-p" role="alert"></p><p><button class="btn" type="submit" style="width:100%">Calcular parcela estimada</button></p><p id="out" role="status" style="font-weight:700"></p><p style="font-size:12px;color:#8a8c86">Estimativa com taxa ilustrativa de 1,49% ao mês. Valor real depende de análise do banco.</p></form>
 </div></div></section>
 <footer id="contato"><span>Kuro Motors. Empresa fictícia, site demonstrativo SatoTech Motion Lab</span><span><a href="../index.html" style="color:inherit">Voltar ao catálogo</a> · Motion. Design. Experience.</span></footer>
 <script>
@@ -89,7 +90,22 @@ const track=document.getElementById('track');let down=false,sx=0,sl=0;
 track.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=track.scrollLeft;track.setPointerCapture(e.pointerId);});
 track.addEventListener('pointermove',e=>{if(down)track.scrollLeft=sl-(e.clientX-sx);});
 ['pointerup','pointercancel'].forEach(ev=>track.addEventListener(ev,()=>down=false));
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const v=+document.getElementById('v').value||0,en=+document.getElementById('e').value||0,n=+document.getElementById('p').value;const pv=Math.max(v-en,0),i=0.0149;const par=pv*i/(1-Math.pow(1+i,-n));document.getElementById('out').textContent='Parcela estimada: '+par.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+' em '+n+'x (demonstração).';});
+// Simulador de financiamento com validação real dos campos (rodada de correção, item 14)
+(function(){const fv=document.getElementById('v'),fe=document.getElementById('e'),fp=document.getElementById('p'),out=document.getElementById('out');
+const BRL=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function erro(input,errId,msg){const el=document.getElementById(errId);el.textContent=msg||'';el.classList.toggle('on',!!msg);if(msg)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid');return !msg;}
+function validar(){let ok=true;const vRaw=fv.value.trim(),eRaw=fe.value.trim(),v=Number(vRaw),en=Number(eRaw),n=Number(fp.value);
+// Valor do carro: obrigatório, numérico e maior que zero
+if(vRaw==='')ok=erro(fv,'err-v','Informe o valor do carro.')&&ok;else if(!isFinite(v)||v<=0)ok=erro(fv,'err-v','O valor do carro precisa ser maior que zero.')&&ok;else erro(fv,'err-v','');
+// Entrada: obrigatória, não negativa e menor que o valor do carro
+if(eRaw==='')ok=erro(fe,'err-e','Informe o valor da entrada (pode ser 0).')&&ok;else if(!isFinite(en)||en<0)ok=erro(fe,'err-e','A entrada não pode ser negativa.')&&ok;else if(isFinite(v)&&v>0&&en>=v)ok=erro(fe,'err-e','A entrada precisa ser menor que o valor do carro.')&&ok;else erro(fe,'err-e','');
+// Prazo: inteiro entre 1 e 84 meses
+if(!Number.isInteger(n)||n<1||n>84)ok=erro(fp,'err-p','Escolha um prazo entre 1 e 84 meses.')&&ok;else erro(fp,'err-p','');
+return ok?{v,en,n}:null;}
+[fv,fe].forEach(el=>el.addEventListener('input',()=>{el.removeAttribute('aria-invalid');const e=document.getElementById('err-'+el.id);if(e){e.textContent='';e.classList.remove('on');}}));
+fp.addEventListener('change',()=>{fp.removeAttribute('aria-invalid');const e=document.getElementById('err-p');if(e){e.textContent='';e.classList.remove('on');}});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const d=validar();if(!d){out.textContent='Corrija os campos marcados para ver a parcela.';return;}const pv=d.v-d.en,i=0.0149;const par=pv*i/(1-Math.pow(1+i,-d.n));out.textContent='Parcela estimada: '+BRL(par)+' em '+d.n+'x, financiando '+BRL(pv)+' (demonstração).';});
+})();
 </script>
 </body>
 </html>

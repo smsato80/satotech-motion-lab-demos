@@ -21,6 +21,8 @@ nav{display:flex;gap:20px;font-size:12px;letter-spacing:.08em;text-transform:upp
 .hero-base{background:linear-gradient(160deg,#23201b,#171512 55%,#0e0d0b)}
 .hero-base::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 11vw,rgba(200,162,74,.08) 11vw calc(11vw + 1px))}
 .hero-reveal{background:linear-gradient(130deg,#3a2f1d,#7a5f27 38%,#2b2417 72%,#141210);clip-path:circle(150px at var(--mx,70%) var(--my,40%))}
+#heroGL{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+.hero.gl-on .hero-reveal{display:none}
 .hero-reveal::after{content:"Casa Serra\A 240 m² · Campos do Jordão";white-space:pre;position:absolute;left:6vw;bottom:36%;font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3.4vw,38px);color:#f3e9cf;line-height:1.3}
 .hero-in{position:relative;z-index:2;max-width:760px}
 .kicker{color:#c8a24a;letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:600;margin:0}
@@ -47,7 +49,7 @@ footer{padding:32px 5vw;border-top:1px solid #2c2822;color:#9a917e;font-size:13p
 </head>
 <body>
 <header><div class="logo">Studio <b>Vetra</b></div><nav><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#studio">Studio</a><a href="#contato">Contato</a></nav><a class="btn" href="#contato">Orçamento</a></header>
-<section class="hero" id="hero"><div class="hero-base"></div><div class="hero-reveal" id="reveal"></div>
+<section class="hero" id="hero"><div class="hero-base"></div><div class="hero-reveal" id="reveal"></div><canvas id="heroGL" aria-hidden="true"></canvas>
 <div class="hero-in"><p class="kicker">Arquitetura residencial e comercial</p>
 <h1>Casas feitas para durar, desenhadas para a sua rotina.</h1>
 <p>Projeto completo, do estudo do terreno até a entrega das chaves. Você aprova cada etapa antes de a obra avançar e recebe relatório com fotos toda semana.</p>
@@ -87,10 +89,77 @@ footer{padding:32px 5vw;border-top:1px solid #2c2822;color:#9a917e;font-size:13p
 <footer><span>Studio Vetra. Empresa fictícia, site demonstrativo SatoTech Motion Lab</span><span><a href="../index.html">Voltar ao catálogo</a> · Motion. Design. Experience.</span></footer>
 <script>
 const hero=document.getElementById('hero'),rev=document.getElementById('reveal');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const reducedMQ=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Fallback CSS (comportamento original): máscara circular que segue o cursor.
+// Usado quando WebGL falha/está indisponível. Com reduced-motion, nada se move:
+// a media query no CSS já deixa o reveal estático.
+function cssFallback(){
+ if(reducedMQ)return;
  const move=(x,y)=>{const r=hero.getBoundingClientRect();rev.style.setProperty('--mx',((x-r.left)/r.width*100)+'%');rev.style.setProperty('--my',((y-r.top)/r.height*100)+'%');};
  hero.addEventListener('pointermove',e=>move(e.clientX,e.clientY));
 }
+// Hero WebGL (rodada de correção, item 16): técnica equivalente à ML-001,
+// código original deste template. Duas camadas procedurais, rasgos com borda
+// irregular por ruído no fragment shader. Compilação e link validados antes
+// de usar; qualquer falha cai para o fallback CSS acima.
+(function initHeroGL(){
+ if(reducedMQ){document.getElementById('heroGL').remove();return;}
+ const cv=document.getElementById('heroGL');
+ let gl=null;
+ try{gl=cv.getContext('webgl',{alpha:false,antialias:true})||cv.getContext('experimental-webgl',{alpha:false});}catch(e){gl=null;}
+ if(!gl){cv.remove();cssFallback();return;}
+ function texTop(){const c=document.createElement('canvas');c.width=1024;c.height=640;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,640);gr.addColorStop(0,'#23201b');gr.addColorStop(.55,'#171512');gr.addColorStop(1,'#0e0d0b');g.fillStyle=gr;g.fillRect(0,0,1024,640);g.fillStyle='rgba(200,162,74,0.08)';for(let x=0;x<=1024;x+=113)g.fillRect(x,0,1,640);const vg=g.createRadialGradient(512,320,200,512,320,720);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.35)');g.fillStyle=vg;g.fillRect(0,0,1024,640);g.font='600 30px Georgia,serif';g.fillStyle='rgba(236,231,221,0.20)';g.fillText('STUDIO VETRA',61,560);return c;}
+ function texBot(){const c=document.createElement('canvas');c.width=1024;c.height=640;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,1024,640);gr.addColorStop(0,'#3a2f1d');gr.addColorStop(.38,'#7a5f27');gr.addColorStop(.72,'#2b2417');gr.addColorStop(1,'#141210');g.fillStyle=gr;g.fillRect(0,0,1024,640);for(let i=0;i<18;i++){const x=(i*173)%1024,y=(i*229)%640,r=50+(i*47)%140;const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,'rgba(255,240,200,0.16)');rg.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=rg;g.beginPath();g.arc(x,y,r,0,7);g.fill();}g.font='600 56px Georgia,serif';g.fillStyle='#f3e9cf';g.fillText('Casa Serra',61,392);g.font='30px Georgia,serif';g.fillStyle='rgba(243,233,207,0.85)';g.fillText('240 m² · Campos do Jordão',61,442);return c;}
+ const vsrc='attribute vec2 a_pos;varying vec2 v_uv;void main(){v_uv=a_pos*0.5+0.5;gl_Position=vec4(a_pos,0.0,1.0);}';
+ const fsrc=[
+ 'precision mediump float;','varying vec2 v_uv;','uniform sampler2D u_top;','uniform sampler2D u_bot;','uniform float u_time;','uniform vec2 u_res;','uniform vec4 u_tears[12];','uniform int u_count;',
+ 'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}',
+ 'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);}',
+ 'void main(){',
+ ' vec4 top=texture2D(u_top,v_uv);',' vec4 bot=texture2D(u_bot,v_uv);',
+ ' float aspect=u_res.x/max(1.0,u_res.y);',' float reveal=0.0;',' float glow=0.0;',
+ ' for(int i=0;i<12;i++){','  if(i>=u_count)break;','  vec4 t=u_tears[i];','  if(t.w<=0.001)continue;',
+ '  vec2 dv=vec2((v_uv.x-t.x)*aspect,v_uv.y-t.y);','  float d=length(dv);',
+ '  float n=noise(v_uv*20.0+vec2(u_time*0.3,-u_time*0.2)+float(i)*7.31);',
+ '  float edge=t.z*(0.82+0.32*n);',
+ '  float m=(1.0-smoothstep(edge-0.035,edge,d))*t.w;','  reveal=max(reveal,m);',
+ '  float ring=1.0-smoothstep(0.0,0.028,abs(d-edge));','  glow=max(glow,ring*t.w);',' }',
+ ' vec4 col=mix(top,bot,clamp(reveal,0.0,1.0));',
+ ' col.rgb+=vec3(0.78,0.63,0.29)*glow*0.35;',
+ ' gl_FragColor=col;}'].join('\n');
+ function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);return null;}return s;}
+ const vsh=sh(gl.VERTEX_SHADER,vsrc),fsh=sh(gl.FRAGMENT_SHADER,fsrc);
+ if(!vsh||!fsh){cv.remove();cssFallback();return;}
+ const prog=gl.createProgram();gl.attachShader(prog,vsh);gl.attachShader(prog,fsh);gl.linkProgram(prog);
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){cv.remove();cssFallback();return;}
+ gl.useProgram(prog);
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(prog,'a_pos');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ function mkTex(src){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);return t;}
+ const texT=mkTex(texTop()),texB=mkTex(texBot());
+ const uTop=gl.getUniformLocation(prog,'u_top'),uBot=gl.getUniformLocation(prog,'u_bot'),uTime=gl.getUniformLocation(prog,'u_time'),uRes=gl.getUniformLocation(prog,'u_res'),uCount=gl.getUniformLocation(prog,'u_count'),uTears=gl.getUniformLocation(prog,'u_tears[0]');
+ hero.classList.add('gl-on');
+ const tears=[];const t0=performance.now();
+ function addTear(x,y,big){tears.push({x:x,y:y,r:big?0.26:0.14,birth:(performance.now()-t0)/1000,life:big?5:2.8});if(tears.length>12)tears.splice(0,tears.length-12);}
+ addTear(0.7,0.6,true); // rasgo inicial, equivalente ao círculo inicial do fallback
+ let lastX=-9,lastY=-9,lastT=0;
+ function pt(e){const r=hero.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:1-(e.clientY-r.top)/r.height};}
+ hero.addEventListener('pointermove',e=>{const p=pt(e),now=performance.now(),dx=p.x-lastX,dy=p.y-lastY;if(Math.sqrt(dx*dx+dy*dy)>0.05||now-lastT>150){addTear(p.x,p.y,false);lastX=p.x;lastY=p.y;lastT=now;}});
+ hero.addEventListener('pointerdown',e=>{const p=pt(e);addTear(p.x,p.y,true);});
+ function size(){const d=Math.min(1.25,window.devicePixelRatio||1);cv.width=Math.max(2,Math.floor(hero.clientWidth*d));cv.height=Math.max(2,Math.floor(hero.clientHeight*d));gl.viewport(0,0,cv.width,cv.height);}
+ size();addEventListener('resize',size);
+ let inView=true,visible=true;
+ new IntersectionObserver(en=>{inView=en[0].isIntersecting;},{threshold:0.02}).observe(hero);
+ document.addEventListener('visibilitychange',()=>{visible=!document.hidden;});
+ let lastDraw=0;
+ (function loop(){requestAnimationFrame(loop);if(!inView||!visible)return;const nowMs=performance.now();if(nowMs-lastDraw<33)return;lastDraw=nowMs;const now=(nowMs-t0)/1000;
+  for(let i=tears.length-1;i>=0;i--){if(now-tears[i].birth>tears[i].life)tears.splice(i,1);}
+  const flat=new Float32Array(48);tears.forEach((tr,i)=>{const age=now-tr.birth;const fade=age<0.25?age/0.25:Math.max(0,1-Math.pow(Math.max(0,age-0.4)/Math.max(0.1,tr.life-0.4),1.6));flat[i*4]=tr.x;flat[i*4+1]=tr.y;flat[i*4+2]=tr.r*(1+age*0.05);flat[i*4+3]=Math.max(0,Math.min(1,fade));});
+  gl.uniform1f(uTime,now);gl.uniform2f(uRes,cv.width,cv.height);gl.uniform1i(uCount,tears.length);gl.uniform4fv(uTears,flat);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texT);gl.uniform1i(uTop,0);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texB);gl.uniform1i(uBot,1);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);})();
+})();
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Pedido registrado nesta demonstração. Nenhum dado foi enviado.';e.target.reset();});
 </script>
 </body>
