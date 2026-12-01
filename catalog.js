@@ -28,7 +28,7 @@ window.MOTION_CATALOG=[
     "controls": "none",
     "description": "Imagem revelada por clip-path conforme progresso de scroll interno da demo.",
     "inspiration": "",
-    "prompt": "Implemente um reveal por clip-path controlado por um range interno de 0 a 100: a cena (div 100% x 180px, gradiente #00A651 para #111, texto centralizado) recebe clip-path: inset(0 X% 0 0), onde X = 100 - valor do range, atualizado no evento input sem rAF. Sem bibliotecas, sem scroll da pagina. Controles globais de velocidade/intensidade nao se aplicam (declarar controls: none e desabilitar os sliders). prefers-reduced-motion: manter o controle manual, que ja e estatico. Aceite: arrastar o range revela e esconde a cena proporcionalmente, sem erro de console.",
+    "prompt": "Implemente reveal por clip-path dirigido por SCROLL REAL interno: area rolavel de 250px (overflow-y: auto) com conteudo de 660px; a cena (190px, gradiente #00A651 para #111, texto CENA REVELADA) fica presa no topo com position: sticky e recebe clip-path: inset(0 (1-progresso)*100% 0 0), onde progresso = scrollTop / (scrollHeight - clientHeight), atualizado no evento scroll da area, sem rAF e sem scroll da pagina. Um range interno pode espelhar o progresso e dirigir o scroll (scrollTop = progresso * maximo), mas o comportamento principal e rolar a area. Controles globais nao se aplicam (controls: none). Aceite: rolar ate o fim revela 100% da cena, voltar ao topo esconde de novo, e o range acompanha o scroll.",
     "code": "/* ML-002 Clip-Path Scroll Reveal — SatoTech Motion Lab — MIT */"
   },
   {
@@ -42,9 +42,9 @@ window.MOTION_CATALOG=[
     "performance": "medio",
     "complexity": "media",
     "controls": "speed+intensity",
-    "description": "Distorção líquida simulada em canvas com ondas que deformam faixas da imagem procedural.",
+    "description": "Imagem procedural (ceu, sol, montanhas e tipografia) distorcida em tempo real por deslocamento senoidal de faixas horizontais.",
     "inspiration": "",
-    "prompt": "Implemente distorcao liquida em Canvas 2D puro: 28 faixas horizontais preenchidas com hsl(35+i*4, 60%, 30+i%), cada faixa desenhada como caminho senoidal y + sin(px*0.02 + t + i) * 8 * intensidade, passo de 8px, via requestAnimationFrame unico. t avanca 0.03 * velocidade por quadro. Sem imagens externas, sem WebGL. prefers-reduced-motion: desenhar um unico quadro estatico (t=0). Cleanup cancela o rAF ao fechar. Aceite: faixas ondulam continuamente a 60fps em desktop, amplitude responde ao slider de intensidade na hora, fase responde a velocidade.",
+    "prompt": "Implemente distorcao liquida de uma IMAGEM em Canvas 2D: desenhe uma cena procedural completa num canvas offscreen de 960x600 (ceu em gradiente, sol, montanhas, faixa verde com grade e a tipografia SATOTECH). A cada quadro, copie a imagem para o canvas visivel em faixas horizontais de 5px com drawImage, deslocando cada faixa em x por (sin(y*0.045 + t*1.6) + 0.6*sin(y*0.013 - t)) * 11 * intensidade; t avanca 0.03 * velocidade por quadro. Ondas coloridas sem imagem de origem nao valem. prefers-reduced-motion: um unico quadro estatico. Cleanup cancela o rAF. Aceite: texto e formas da cena ondulam de forma continua, legivel como distorcao de imagem, e a amplitude responde a intensidade na hora.",
     "code": "/* ML-003 Liquid Distortion Canvas — SatoTech Motion Lab — MIT */"
   },
   {
@@ -58,9 +58,9 @@ window.MOTION_CATALOG=[
     "performance": "leve",
     "complexity": "baixa",
     "controls": "speed+intensity",
-    "description": "Painéis divididos que se abrem revelando a cena ao passar o cursor ou tocar.",
+    "description": "Painéis que sobem e revelam a cena completa que estava escondida atrás deles.",
     "inspiration": "",
-    "prompt": "Implemente 4 paineis flex lado a lado (flex: 1, cores #00A651, #333, #00796B, #111, altura 200px). No mouseenter/touchstart, o painel ativo vai para flex: 1 + 2 * intensidade com transition-duration de 0.6 / velocidade segundos; no mouseleave volta a flex: 1. JS puro com listeners removidos no cleanup; toque deve funcionar sem hover. Velocidade e intensidade sao lidos no momento do evento (nao cachear). Aceite: painel abre e fecha suavemente, os vizinhos encolhem proporcionalmente, sem layout shift fora do contêiner.",
+    "prompt": "Implemente revelacao por paineis sobre uma CENA completa: camada de cena absoluta (gradiente verde SatoTech, icone, titulo CENA REVELADA) coberta por 4 paineis flex opacos (#00A651, #2b2b30, #00796B, #14181d). No mouseenter, o painel sobe com transform: translateY(-min(96, 88 * intensidade)%) e transition-duration de 0.6 / velocidade s, revelando a fatia da cena atras dele; no mouseleave, desce e cobre de novo. No toque (touchstart), alterna abrir/fechar. JS puro, listeners removidos no cleanup. Aceite: cada painel revela de verdade a cena atras dele e fechar restaura a cobertura total, sem layout shift fora do conteiner.",
     "code": "/* ML-004 Split Panels Reveal — SatoTech Motion Lab — MIT */"
   },
   {
@@ -106,9 +106,9 @@ window.MOTION_CATALOG=[
     "performance": "leve",
     "complexity": "baixa",
     "controls": "none",
-    "description": "Seção sticky com capítulos que trocam conforme rolagem interna.",
+    "description": "Storytelling com capítulos que mudam sozinhos conforme o scroll interno: indicador, texto e destaque acompanham a rolagem.",
     "inspiration": "",
-    "prompt": "Implemente storytelling com position: sticky puro: grade de 2 colunas (90px + 1fr), cartao sticky top: 10px a esquerda e 4 capitulos de 90px de altura a direita; o palco da demo rola internamente (overflow-y: auto). Ao trocar de demo, TODOS os estilos inline do palco devem ser restaurados (reset explicito de style e classes). Nenhum JS de animacao. Controles globais nao se aplicam (controls: none). Aceite: o cartao fica preso enquanto os capitulos passam, e abrir outra demo depois nao herda overflow nem fundo desta.",
+    "prompt": "Implemente storytelling com capitulos DINAMICOS durante o scroll: area interna rolavel de 250px com 4 blocos de capitulo de 170px; no evento scroll, capitulo ativo = clamp(floor((scrollTop + clientHeight/2) / 170), 0, 3) — o capitulo no CENTRO da area visivel, para o ultimo capitulo tambem ativar no fim da rolagem e a interface reage na hora: o painel lateral atualiza titulo e texto do capitulo, os pontos de progresso marcam o ativo e o bloco ativo ganha fundo verde translucido e barra lateral. Sem cliques e sem JS de animacao continua. Controles globais nao se aplicam (controls: none). Ao trocar de demo, o reset de palco restaura todos os estilos. Aceite: rolar ate o terceiro bloco ocupar o centro mostra Capitulo 3 no painel e destaca o bloco 3; no fim da rolagem, o Capitulo 4 ativa.",
     "code": "/* ML-007 Sticky Storytelling — SatoTech Motion Lab — MIT */"
   },
   {
@@ -122,9 +122,9 @@ window.MOTION_CATALOG=[
     "performance": "medio",
     "complexity": "media",
     "controls": "none",
-    "description": "Scroll vertical convertido em trilho horizontal.",
+    "description": "Scroll vertical convertido em deslocamento horizontal real do trilho, sem animação automática.",
     "inspiration": "",
-    "prompt": "Implemente trilho horizontal dirigido por range interno: 4 cenas de min-width 200px em flex com gap de 12px; o range de 0 a 100 aplica transform: translateX(-valor * 3 px) no trilho, com transition de transform de 0.2s para suavizar. JS puro, sem biblioteca de scroll. Controles globais nao se aplicam (controls: none). Aceite: o trilho percorre as 4 cenas sem vazar do palco (overflow hidden) e sem scroll horizontal da pagina.",
+    "prompt": "Implemente conversao de scroll vertical em trilho horizontal REAL: area rolavel de 250px com conteudo interno de 1000px de altura; no topo, viewport sticky com overflow hidden e trilho flex de 5 cenas (min-width 210px, gap 12px). No evento scroll, progresso = scrollTop / (scrollHeight - clientHeight) e o trilho recebe transform: translateX(-progresso * (scrollWidth do trilho - largura visivel)) em pixels, sem transition e sem animacao automatica: parou de rolar, o trilho para. Controles globais nao se aplicam (controls: none). Aceite: rolar ate a metade desloca o trilho em cerca de metade do percurso total, mensuravel no transform, sem scroll horizontal da pagina.",
     "code": "/* ML-008 Horizontal Scroll Drive — SatoTech Motion Lab — MIT */"
   },
   {
@@ -156,7 +156,7 @@ window.MOTION_CATALOG=[
     "controls": "speed",
     "description": "Barra de progresso com marquee sincronizado.",
     "inspiration": "",
-    "prompt": "Implemente barra de progresso (div com width em % e transition de width 0.3s) dirigida por range interno, combinada com marquee CSS: trilha com animation mq linear infinite, keyframes translateX(0 -> -50%), duracao base de 12s. O slider global de velocidade deve ajustar animation-duration do marquee para 12 / velocidade segundos via JS (sem recarregar a demo); a intensidade nao se aplica (controls: speed). prefers-reduced-motion: marquee parado (animation: none). Aceite: progresso e marquee funcionam juntos, e mudar a velocidade acelera o marquee visivelmente na hora.",
+    "prompt": "Implemente barra de progresso e marquee SINCRONIZADOS no mesmo ciclo CSS: a barra (classe sync-prog) usa @keyframes prog de width 0% a 100% em 12s linear infinite, e a trilha do marquee usa @keyframes mq (translateX 0 a -50%) com a MESMA duracao e o mesmo timing linear infinite, nascendo no mesmo instante. O slider global de velocidade ajusta a animation-duration dos DOIS para 12 / velocidade s via JS, sem recarregar a demo; a intensidade nao se aplica (controls: speed). Sem range interno e sem transition de width. prefers-reduced-motion: animacoes desligadas e a barra exibida cheia (100%). Aceite: a fracao da barra e a fase do marquee avancam juntas (diferenca menor que 15% do ciclo) e mudar a velocidade acelera os dois na hora.",
     "code": "/* ML-010 Progress Marquee Story — SatoTech Motion Lab — MIT */"
   },
   {
@@ -172,7 +172,7 @@ window.MOTION_CATALOG=[
     "controls": "speed+intensity",
     "description": "Partículas que nascem no cursor e desvanecem.",
     "inspiration": "",
-    "prompt": "Implemente trilha de particulas em Canvas 2D: pointermove/pointerdown/touchmove nascem 3 * intensidade particulas na posicao do cursor (teto de 260 vivas), cada uma com velocidade aleatoria +-1.2, vida decaindo 0.016 por quadro e raio max(0.2, 6 * vida * intensidade) — nunca passar raio negativo para arc(). Sem movimento por 14 quadros, um emissor automatico orbita o centro gerando a trilha. Um unico rAF, cancelado no cleanup. prefers-reduced-motion: desenhar uma trilha estatica pre-gerada, sem loop. Aceite: particulas verdes #00C853 continuam nascendo apos 5 segundos paradas e seguindo o cursor, sem nenhum erro no console.",
+    "prompt": "Implemente trilha de particulas em Canvas 2D: pointermove/pointerdown/touchmove nascem max(1, round(3 * intensidade * velocidade)) particulas na posicao do cursor (teto de 260 vivas), cada uma com velocidade aleatoria +-1.2 cujo PASSO por quadro e multiplicado pela velocidade global (posicao += v * velocidade), vida decaindo 0.016 por quadro e raio max(0.2, 6 * vida * intensidade) — nunca passar raio negativo para arc(). Sem movimento por 14 quadros, um emissor automatico orbita o centro gerando max(1, round(2 * velocidade)) particulas por pulso. Um unico rAF, cancelado no cleanup. prefers-reduced-motion: desenhar uma trilha estatica pre-gerada, sem loop. Aceite: com velocidade 2.5 as particulas se espalham mensuravelmente mais rapido que com 0.2, continuam nascendo apos 5 segundos paradas e seguindo o cursor, sem nenhum erro no console.",
     "code": "/* ML-011 Particle Cursor Trail — SatoTech Motion Lab — MIT */"
   },
   {
@@ -234,9 +234,9 @@ window.MOTION_CATALOG=[
     "performance": "leve",
     "complexity": "baixa",
     "controls": "speed+intensity",
-    "description": "Letras que escalam e distorcem perto do cursor.",
+    "description": "Letras que escalam e distorcem ao passar o cursor ou ao toque.",
     "inspiration": "",
-    "prompt": "Implemente distorcao de letras: a palavra DISTORCER e dividida em spans inline-block; no mouseenter de cada letra, aplicar transform: scale(1.6 * intensidade) rotate(-8deg) com transition-duration de 0.15 / velocidade segundos; no mouseleave, limpar o transform. Ler velocidade e intensidade no momento do evento. Sem bibliotecas. Aceite: cada letra reage individualmente ao passar o cursor e volta ao normal, sem deslocar as vizinhas de forma permanente.",
+    "prompt": "Implemente distorcao de letras com Pointer Events unificados (mouse e toque no mesmo codigo): a palavra DISTORCER e dividida em spans inline-block; no pointerenter (hover) e no pointerdown (toque/clique), aplicar transform: scale(1.6 * intensidade) rotate(-8deg) com transition-duration de 0.15 / velocidade s; no pointerleave, limpar o transform; no toque, manter o efeito por 500ms antes de limpar, para ele ser visivel. Ler velocidade e intensidade no momento do evento. Sem bibliotecas e sem handlers separados de mouseenter/mouseleave. Aceite: cada letra reage individualmente ao cursor e ao toque em viewport mobile, e volta ao normal sem deslocar as vizinhas de forma permanente.",
     "code": "/* ML-015 Cursor Scale Distortion — SatoTech Motion Lab — MIT */"
   },
   {
@@ -316,7 +316,7 @@ window.MOTION_CATALOG=[
     "controls": "speed",
     "description": "Contadores animados com morph de números e métricas.",
     "inspiration": "",
-    "prompt": "Implemente 3 contadores (120 projetos, 98% satisfacao, 35 animacoes) com setInterval de 40 / velocidade ms e passo ceil(alvo / 40) ate travar no valor exato. Obrigatorio: guarda de temporizadores — clicar em Contar de novo cancela TODOS os intervalos anteriores e zera os numeros antes de recomecar; o cleanup ao fechar limpa todos. A intensidade nao se aplica (controls: speed). Aceite: cliques repetidos nunca aceleram a contagem, os 3 numeros terminam exatamente nos alvos, e fechar no meio nao deixa intervalo rodando.",
+    "prompt": "Implemente 3 contadores (120 projetos, 98% satisfacao, 35 animacoes) com setInterval de 40 / velocidade ms e passo ceil(alvo / 40) ate travar no valor exato. Obrigatorio: guarda de temporizadores — clicar em Contar de novo cancela TODOS os intervalos anteriores e zera os numeros antes de recomecar; o cleanup ao fechar limpa todos. A intensidade nao se aplica (controls: speed). prefers-reduced-motion: ao clicar em Contar, os tres numeros vao DIRETO ao valor final, sem intervalo animado. Aceite: cliques repetidos nunca aceleram a contagem, os 3 numeros terminam exatamente nos alvos, e fechar no meio nao deixa intervalo rodando.",
     "code": "/* ML-020 Counter Morph — SatoTech Motion Lab — MIT */"
   },
   {
@@ -332,7 +332,7 @@ window.MOTION_CATALOG=[
     "controls": "speed+intensity",
     "description": "Card premium com tilt 3D e brilho dinâmico.",
     "inspiration": "",
-    "prompt": "Implemente card com tilt 3D: no pointermove sobre o card de 240x160px, normalizar a posicao do cursor para -0.5..0.5 e aplicar transform: perspective(600px) rotateY(x * 24 * intensidade deg) rotateX(-y * 24 * intensidade deg), com transition de transform de 0.15s; no mouseleave, limpar o transform. A velocidade entra como suavizacao da transicao quando a demo e reaberta com o slider alterado. Sem bibliotecas. Aceite: o card inclina seguindo o cursor nos dois eixos e volta reto ao sair, sem travar em angulo residual.",
+    "prompt": "Implemente card com tilt 3D e BRILHO DINAMICO: no pointermove sobre o card de 240x160px, normalizar o cursor para 0..1 (fx, fy) e -0.5..0.5 (x, y); aplicar transform: perspective(600px) rotateY(x * 24 * intensidade deg) rotateX(-y * 24 * intensidade deg) com transition de transform de 0.25 / velocidade s recalculada a cada movimento (a velocidade suaviza a resposta em tempo real). Uma camada de brilho interna (radial-gradient de 120px, branco 0.55 para transparente em 70%) tem o centro posicionado em fx/fy por cento e segue o cursor junto com o tilt. No mouseleave, limpar o transform e recentralizar o brilho sem opacidade. Sem bibliotecas. Aceite: o card inclina nos dois eixos, o foco de luz acompanha o cursor (o centro do gradiente muda com a posicao) e tudo volta ao sair, sem angulo residual.",
     "code": "/* ML-021 3D Tilt Card — SatoTech Motion Lab — MIT */"
   },
   {
@@ -364,7 +364,7 @@ window.MOTION_CATALOG=[
     "controls": "speed",
     "description": "Tela de carregamento cinematográfica com progresso.",
     "inspiration": "",
-    "prompt": "Implemente tela de loading com barra de progresso: setInterval de 30 / velocidade ms somando 2% por tick ate 100%, atualizando width da barra e o texto de porcentagem juntos. Obrigatorio: guarda de instancia — clicar em Reproduzir durante uma execucao cancela o intervalo anterior, zera barra e texto e recomeca; ao chegar em 100% o intervalo se encerra sozinho; o cleanup ao fechar limpa o intervalo. A intensidade nao se aplica (controls: speed). Aceite: cliques repetidos nunca aceleram o progresso, a barra termina exatamente em 100% e para.",
+    "prompt": "Implemente tela de loading com barra de progresso: setInterval de 30 / velocidade ms somando 2% por tick ate 100%, atualizando width da barra e o texto de porcentagem juntos. Obrigatorio: guarda de instancia — clicar em Reproduzir durante uma execucao cancela o intervalo anterior, zera barra e texto e recomeca; ao chegar em 100% o intervalo se encerra sozinho; o cleanup ao fechar limpa o intervalo. A intensidade nao se aplica (controls: speed). prefers-reduced-motion: ao clicar em Reproduzir, barra e texto vao DIRETO a 100%, sem intervalo animado. Aceite: cliques repetidos nunca aceleram o progresso, a barra termina exatamente em 100% e para.",
     "code": "/* ML-023 Cinematic Loading Screen — SatoTech Motion Lab — MIT */"
   },
   {
@@ -394,9 +394,9 @@ window.MOTION_CATALOG=[
     "performance": "medio",
     "complexity": "media",
     "controls": "intensity",
-    "description": "Vitrine arrastável horizontal com inércia real por Pointer Events.",
+    "description": "Vitrine arrastável horizontal com inércia real por Pointer Events. Com prefers-reduced-motion, a inércia é desligada e ela para onde solta.",
     "inspiration": "",
-    "prompt": "Implemente vitrine com arraste real por Pointer Events (sem depender de overflow-x): viewport com overflow hidden e trilho interno em flex (6 itens de 170px, gap 12px) movido por transform: translateX(pos). pointerdown captura o ponteiro (setPointerCapture) e registra inicio; pointermove atualiza pos com clamp entre -(scrollWidth - clientWidth) e 0 e calcula velocidade (dx/dt * 16); pointerup/pointercancel libera e dispara inercia via rAF proprio: pos += vel, vel *= 0.94, ate |vel| < 0.2, com clamp nas bordas. A intensidade multiplica a velocidade de saida da inercia; a velocidade global nao se aplica (controls: intensity). touch-action: pan-y para arrastar na horizontal sem bloquear o scroll vertical da pagina. Cleanup cancela o rAF de inercia. Aceite: arrastar com mouse e com toque move a vitrine, soltar continua o movimento com inercia e para nas bordas, sem erro de console.",
+    "prompt": "Implemente vitrine com arraste real por Pointer Events (sem depender de overflow-x): viewport com overflow hidden e trilho interno em flex (6 itens de 170px, gap 12px) movido por transform: translateX(pos). pointerdown captura o ponteiro (setPointerCapture) e registra inicio; pointermove atualiza pos com clamp entre -(scrollWidth - clientWidth) e 0 e calcula velocidade (dx/dt * 16); pointerup/pointercancel libera e dispara inercia via rAF proprio: pos += vel, vel *= 0.94, ate |vel| < 0.2, com clamp nas bordas. A intensidade multiplica a velocidade de saida da inercia; a velocidade global nao se aplica (controls: intensity). touch-action: pan-y para arrastar na horizontal sem bloquear o scroll vertical da pagina. Cleanup cancela o rAF de inercia. prefers-reduced-motion: a inercia e DESABILITADA — ao soltar, a velocidade e zerada e a vitrine para exatamente onde foi solta; a ficha declara isso e a demo avisa no proprio texto quando a preferencia esta ativa. Aceite: arrastar com mouse e com toque move a vitrine, soltar continua o movimento com inercia e para nas bordas, sem erro de console.",
     "code": "/* ML-025 Draggable Showcase — SatoTech Motion Lab — MIT */"
   },
   {
@@ -467,7 +467,7 @@ window.MOTION_CATALOG=[
     "id": "ML-030",
     "name": "Aurora Gradient",
     "category": "webgl",
-    "tech": "CSS / Canvas",
+    "tech": "Canvas 2D",
     "license": "MIT SatoTech",
     "commercial": true,
     "mobile": true,

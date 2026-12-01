@@ -147,3 +147,49 @@ Escopo: `motion-lab.js`, `motion-lab.css`, `index.html`, `catalog.js` (templates
 - Firefox e WebKit (escopo do pai).
 - Lighthouse e resoluções completas (escopo do pai).
 - Nada foi publicado nesta rodada.
+
+---
+
+## 2ª Rodada de Correção (auditoria externa nº 2, nota 8,1)
+
+Escopo: `motion-lab.js`, `catalog.js`, `motion-lab.css`, `index.html` (templates fora do escopo; ML-001, ML-013, ML-017, ML-022, modal, clipboard, reset de palco e validação de shaders preservados). Critério desta rodada: comportamento REAL medido (pixels, posições, transform, fases), não só ausência de erro. Testes em Playwright (Chromium headless, /tmp/mltest) com `python3 -m http.server 8792`. Scripts: `rodada2.js` (16/19 na 1ª passada), `reteste2.js` (correções de medição e 2 ajustes reais), `sweep2.js` (regressão 35/35).
+
+### Correções aplicadas (item → solução)
+1. **ML-002 (scroll real)**: o range deixou de ser o controle principal. Nova área rolável interna de 250px com conteúdo de 660px; a cena fica sticky no topo e o `clip-path: inset` acompanha o progresso real do scroll (`scrollTop/(scrollHeight-clientHeight)`). O range virou espelho secundário (acompanha o scroll e pode dirigi-lo). Prompt e instrução na demo reescritos.
+2. **ML-003 (distorção de imagem)**: cena procedural completa desenhada num canvas offscreen 960×600 (céu em gradiente, sol, montanhas, faixa verde com grade, tipografia SATOTECH) e copiada por quadro em faixas horizontais de 5px via `drawImage` com deslocamento senoidal por linha. Não são mais ondas coloridas abstratas.
+3. **ML-004 (painéis revelam cena)**: atrás dos 4 painéis existe agora uma cena completa (gradiente, ícone, título "CENA REVELADA"). O painel sobe com `translateY(-min(96, 88*intensidade)%)` revelando a fatia da cena; toque alterna abrir/fechar.
+4. **ML-007 (capítulos dinâmicos)**: área rolável interna com 4 blocos de 170px; no scroll, o capítulo ativo é o que ocupa o centro da área visível (`floor((scrollTop + clientHeight/2)/170)`), atualizando título, texto, pontos de progresso e destaque do bloco. A regra do centro substituiu a do topo porque, com a do topo, o último capítulo nunca ativava (rolagem máxima insuficiente) — falha real encontrada pela medição.
+5. **ML-008 (scroll vertical → horizontal real)**: área rolável de 250px com miolo de 1000px e viewport sticky; o trilho de 5 cenas recebe `translateX(-progresso * percurso)` em pixels, sem transition e sem animação automática.
+6. **ML-010 (sincronia)**: removidos range e transition de width. Barra (`.sync-prog`, `@keyframes prog` 0%→100%) e marquee dividem o mesmo ciclo CSS de 12s linear infinite, nascendo juntos; `applyCssSpeed` ajusta a duração dos dois (12/velocidade).
+7. **ML-011 (velocidade)**: o slider agora escala o passo de movimento de cada partícula (`pos += v * velocidade`), a emissão no cursor (`3 * intensidade * velocidade`) e a emissão do emissor orbital (`2 * velocidade`). Antes a velocidade não afetava o movimento.
+8. **ML-015 (toque)**: handlers unificados em Pointer Events (`pointerenter`/`pointerdown`/`pointerleave`); no toque, o `pointerleave` imediato pós-tap é ignorado e o efeito fica visível por 500ms (timeout) antes de limpar — sem isso, o tap real piscava e sumia (falha real encontrada pela medição).
+9. **ML-020 e ML-023 (reduced-motion)**: com a preferência ativa, clicar em Contar/Reproduzir põe os valores finais na hora (120/98/35 e 100%), sem criar intervalo.
+10. **ML-021 (brilho dinâmico + velocidade)**: camada de brilho interna com radial-gradient cujo centro segue o cursor em % (fx/fy) junto com o tilt; a velocidade entra de verdade como duração da transição recalculada a cada movimento (`0.25/velocidade` s).
+11. **ML-025 (inércia desligada com reduced-motion)**: ao soltar, `vel = 0` quando `prefers-reduced-motion` está ativo; a demo avisa no próprio texto e a ficha (descrição e prompt) declara o comportamento.
+12. **ML-031 (flip Y)**: a textura procedural estava de cabeça para baixo (upload de canvas sem flip, com `v_uv` vindo do quad). Corrigido com `gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)` antes do `texImage2D`.
+13. **Gerador standalone**: o runtime serializado ganhou `__saRunCleanups()` e `__saApplyCssSpeed()` (inclui `.sync-prog`); o arquivo gerado agora tem a mesma fiação do catálogo: `applyControls()` (desabilita sliders não aplicáveis e mostra a nota), `runDemo()` com cleanup + reset de palco + classe light, sliders com debounce de restart (demos CSS só ajustam a duração), e `beforeunload` chamando a limpeza de recursos.
+15. **Contador WebGL (taxonomia)**: o cabeçalho não soma mais "10 WebGL". A categoria virou "10 3D e WebGL" e uma nova faixa `#techStats` é CALCULADA do `catalog.js` a cada carregamento: **6 WebGL real (GLSL) · 7 Canvas 2D · 1 CSS 3D**. Para a conta fechar, o `tech` da ML-030 foi normalizado de "CSS / Canvas" para "Canvas 2D" (a demo é canvas puro). Cache dos assets atualizado para `?v=7`.
+
+Prompts e descrições das fichas ML-002, 003, 004, 007, 008, 010, 011, 015, 020, 021, 023 e 025 foram reescritos para descrever exatamente o comportamento implementado (incluindo as cláusulas de reduced-motion).
+
+### Evidências comportamentais medidas (Playwright/Chromium)
+- **ML-002**: scroll interno máximo 412px; clip-path medido: 0% → `inset(0 100% 0 0)`, 50% → `inset(0 50% 0 0)`, 100% → `inset(0 0% 0 0)`, range espelho em 100, e de volta a 100% ao retornar ao topo.
+- **ML-003**: cena presente no canvas (amostras: sol amarelo 1.829, texto branco 2.189, céu 44.588) e 65 amostras de pixel diferentes entre dois quadros (a imagem se move/distorce).
+- **ML-004**: painel 2 com `translateY = -194px` após hover; pixel no corpo do painel antes = rgb(43,43,48) (painel fechado), depois = rgb(44,144,71) (cena verde revelada).
+- **ML-007**: sequência medida de capítulos: scroll 0 → Capítulo 1; scroll 300 → Capítulo 3; fim da rolagem → Capítulo 4 (com destaque `rgba(0,166,81,0.18)` no bloco); volta ao topo → Capítulo 1.
+- **ML-008**: percurso horizontal 376px; `translateX` medido: 0% = 0, 50% = -188px, 100% = -376px (erro < 3px).
+- **ML-010**: durações idênticas (12s/12s); fase da barra 0,055 vs fase do marquee 0,054 (diferença de 0,001 do ciclo); com velocidade 2,5, os dois vão para 4,8s juntos.
+- **ML-011**: dispersão das partículas (bounding box dos pixels verdes): velocidade 0,2 → 13.800px² (13 amostras); velocidade 2,5 → 101.500px² (98 amostras). Razão de área ≈ 7,4×.
+- **ML-015 (mobile 390px, toque)**: tap real na letra → `transform: scale(1.6) rotate(-8deg)` visível, limpo após o timeout de 500ms; `pointerdown` com pointerType touch → mesmo transform.
+- **ML-020/ML-023 (reduced-motion emulado)**: valores finais imediatos no clique, sem espera: contadores 120/98/35; loading 100% com barra em 100%.
+- **ML-021**: brilho medido em dois pontos: cursor a 25%/75% → gradiente `at 25% 75%` e `rotateY(-6deg)`; cursor a 75%/25% → `at 74% 26%` e `rotateY(+5,85deg)` (desvio de ~1% porque o handler normaliza pelo retângulo já inclinado do card); com velocidade 2,5, a transição vira `transform 0.1s` (= 0,25/2,5).
+- **ML-025**: contexto normal — soltou em -194px e a inércia levou a -348px; contexto reduced-motion — soltou em -180px e ficou em -180px após 600ms, com o aviso de inércia desligada visível na demo.
+- **ML-031**: captura do palco com o texto SATOTECH/RIPPLE WEBGL EM PÉ e legível (centroide dos pixels brancos em Y = 0,386 da altura; 10.606 pixels brancos na metade superior contra 1.645 na inferior). Captura conferida visualmente.
+- **Standalone (item 13)**: 5 arquivos gerados pelo botão do catálogo e executados via `file://` (ML-002, ML-010, ML-011, ML-021, ML-031; 10.337 a 12.627 caracteres): todos abrem sem pageerror, com conteúdo no palco e runtime de cleanup presente; ML-002 (controls: none) com os dois sliders desabilitados e a nota exibida; ML-010 com velocidade ativa, intensidade desabilitada e durações sincronizadas 12s/12s no arquivo gerado.
+- **Taxonomia (item 15)**: faixa exibida "Tecnologia real: 6 WebGL (GLSL) · 7 Canvas 2D · 1 CSS 3D", conferida contra a contagem programática do `catalog.js` (6/7/1 em 35 fichas).
+- **Regressão**: sweep das 35 demos, 35/35 com conteúdo no palco e **zero pageerror**; zero pageerror também nos contextos reduced-motion e mobile. `node --check` aprovado em `motion-lab.js` e `catalog.js`.
+
+### NÃO VERIFICADO nesta rodada
+- Firefox e WebKit e benchmarks Lighthouse (itens 17 e 18 da auditoria, escopo do pai).
+- Teste individual dos 35 arquivos standalone (item 14 da auditoria, escopo do pai; aqui foram executados 5 representativos cobrindo controls none/speed/CSS/canvas/WebGL).
+- Nada foi publicado nesta rodada.
