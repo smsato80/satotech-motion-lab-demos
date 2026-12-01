@@ -13,7 +13,16 @@ window.MOTION_CATALOG=[
     "description": "Duas camadas em WebGL: capa escura SatoTech sobre cena viva verde. O movimento do cursor/clique cria rasgos com borda irregular por ruido no fragment shader, que persistem e desvanecem. Fallback CSS sem WebGL e camada estatica com prefers-reduced-motion.",
     "inspiration": "https://arqglobal.vercel.app/",
     "prompt": "Implemente o 'Rasgo WebGL' em WebGL1 puro (sem biblioteca): quad fullscreen, duas texturas procedurais geradas em Canvas 2D 1024x640 (capa escura #0F1115 com tipografia por cima; cena verde #00A651/#00C853/#00796B por baixo). Fragment shader com uniform vec4 u_tears[16] {x, y, raio, alpha}, uniform float u_time e u_intensity; cada rasgo nasce no pointermove (raio 0.13, vida 2.8s) e no clique (raio 0.24, vida 5.2s), com borda perturbada por ruido de valor de 2 oitavas e anel de brilho verde. Revelacao calculada com 1.0 - smoothstep(edge-0.035, edge, dist) (nunca smoothstep invertido). Valide COMPILE_STATUS e LINK_STATUS; se falhar, apague recursos e caia para mascara circular CSS. Velocidade escala u_time; intensidade escala raio e brilho. prefers-reduced-motion: mostrar a camada de baixo estatica. Aceite: rasgo segue o cursor sem erro de console, fallback dispara com WebGL desabilitado, cleanup libera texturas, buffer, programa e contexto.",
-    "code": "/* ML-001 Rasgo WebGL — SatoTech Motion Lab — MIT (use o botão Copiar código para o HTML autônomo completo) */"
+    "code": "/* ML-001 Rasgo WebGL — SatoTech Motion Lab — MIT (use o botão Copiar código para o HTML autônomo completo) */",
+    "aplicacao": "Hero de escritório de arquitetura, imobiliária de alto padrão ou portfólio criativo: a capa escura esconde a foto do projeto e o visitante revela a cena passando o cursor ou tocando.",
+    "contraindicacoes": "Evitar em página de leitura rápida ou com clique imediato no CTA, porque o rasgo pede exploração. Em celular de entrada, o WebGL contínuo pesa na bateria.",
+    "combinacoes": [
+      "ML-016",
+      "ML-020",
+      "ML-024"
+    ],
+    "conversao": "Segura a atenção nos primeiros segundos e faz o visitante interagir com a imagem principal, aumentando o tempo de página. Não vende sozinho: o CTA precisa ficar fora da área do rasgo, sempre visível.",
+    "alternativa": "ML-004 (painéis que revelam a cena) entrega a mesma ideia de revelar imagem com CSS e JS leves, sem WebGL."
   },
   {
     "id": "ML-002",
@@ -29,7 +38,16 @@ window.MOTION_CATALOG=[
     "description": "Imagem revelada por clip-path conforme progresso de scroll interno da demo.",
     "inspiration": "",
     "prompt": "Implemente reveal por clip-path dirigido por SCROLL REAL interno: area rolavel de 250px (overflow-y: auto) com conteudo de 660px; a cena (190px, gradiente #00A651 para #111, texto CENA REVELADA) fica presa no topo com position: sticky e recebe clip-path: inset(0 (1-progresso)*100% 0 0), onde progresso = scrollTop / (scrollHeight - clientHeight), atualizado no evento scroll da area, sem rAF e sem scroll da pagina. Um range interno pode espelhar o progresso e dirigir o scroll (scrollTop = progresso * maximo), mas o comportamento principal e rolar a area. Controles globais nao se aplicam (controls: none). Aceite: rolar ate o fim revela 100% da cena, voltar ao topo esconde de novo, e o range acompanha o scroll.",
-    "code": "/* ML-002 Clip-Path Scroll Reveal — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-002 Clip-Path Scroll Reveal — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Seção de antes e depois ou de obra entregue em site de reforma, arquitetura e estética: a foto se revela conforme a pessoa rola a página.",
+    "contraindicacoes": "Evitar quando a imagem precisa aparecer inteira de imediato, como foto de produto em oferta. Em telas muito curtas o efeito perde força, porque há pouco scroll.",
+    "combinacoes": [
+      "ML-007",
+      "ML-016",
+      "ML-020"
+    ],
+    "conversao": "Transforma a rolagem em descoberta e faz o visitante continuar descendo até ver a imagem completa. Funciona como recompensa no meio da página, não como abertura.",
+    "alternativa": "ML-005 (blur para foco) revela a mesma foto com uma transição simples de filtro, sem depender de scroll."
   },
   {
     "id": "ML-003",
@@ -45,7 +63,16 @@ window.MOTION_CATALOG=[
     "description": "Imagem procedural (ceu, sol, montanhas e tipografia) distorcida em tempo real por deslocamento senoidal de faixas horizontais.",
     "inspiration": "",
     "prompt": "Implemente distorcao liquida de uma IMAGEM em Canvas 2D: desenhe uma cena procedural completa num canvas offscreen de 960x600 (ceu em gradiente, sol, montanhas, faixa verde com grade e a tipografia SATOTECH). A cada quadro, copie a imagem para o canvas visivel em faixas horizontais de 5px com drawImage, deslocando cada faixa em x por (sin(y*0.045 + t*1.6) + 0.6*sin(y*0.013 - t)) * 11 * intensidade; t avanca 0.03 * velocidade por quadro. Ondas coloridas sem imagem de origem nao valem. prefers-reduced-motion: um unico quadro estatico. Cleanup cancela o rAF. Aceite: texto e formas da cena ondulam de forma continua, legivel como distorcao de imagem, e a amplitude responde a intensidade na hora.",
-    "code": "/* ML-003 Liquid Distortion Canvas — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-003 Liquid Distortion Canvas — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Hero de marca de moda, bebida ou evento, com uma foto forte que ondula com o tempo e com o cursor.",
+    "contraindicacoes": "Evitar sobre foto de produto que exige leitura fiel de cor e forma. Evitar em página de formulário ou checkout, onde distração custa o envio.",
+    "combinacoes": [
+      "ML-016",
+      "ML-018",
+      "ML-021"
+    ],
+    "conversao": "Cria sensação de página cara e segura o olhar na imagem principal. O ganho é de percepção de valor da marca, não de clique: título e CTA devem ficar fora da área distorcida.",
+    "alternativa": "ML-019 põe movimento só no título com CSS puro e custo mínimo; ML-030 (aurora) dá fundo vivo com custo parecido."
   },
   {
     "id": "ML-004",
@@ -61,7 +88,16 @@ window.MOTION_CATALOG=[
     "description": "Painéis que sobem e revelam a cena completa que estava escondida atrás deles.",
     "inspiration": "",
     "prompt": "Implemente revelacao por paineis sobre uma CENA completa: camada de cena absoluta (gradiente verde SatoTech, icone, titulo CENA REVELADA) coberta por 4 paineis flex opacos (#00A651, #2b2b30, #00796B, #14181d). No mouseenter, o painel sobe com transform: translateY(-min(96, 88 * intensidade)%) e transition-duration de 0.6 / velocidade s, revelando a fatia da cena atras dele; no mouseleave, desce e cobre de novo. No toque (touchstart), alterna abrir/fechar. JS puro, listeners removidos no cleanup. Aceite: cada painel revela de verdade a cena atras dele e fechar restaura a cobertura total, sem layout shift fora do conteiner.",
-    "code": "/* ML-004 Split Panels Reveal — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-004 Split Panels Reveal — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Galeria de abertura em site de restaurante, hotel ou portfólio: quatro painéis cobrem a foto e cada um revela um pedaço ao toque ou ao cursor.",
+    "contraindicacoes": "Evitar em grade de produtos com preço, porque esconder a foto atrasa a comparação. No mobile exige toque em cada painel, então não use onde a informação precisa aparecer sem interação.",
+    "combinacoes": [
+      "ML-016",
+      "ML-010",
+      "ML-024"
+    ],
+    "conversao": "Convida ao toque e aumenta a interação com a galeria logo na abertura. É efeito de vitrine: ajuda a explorar o portfólio, sem substituir o botão de orçamento visível.",
+    "alternativa": "ML-002 revela a foto pelo scroll, sem painéis e sem exigir interação direta."
   },
   {
     "id": "ML-005",
@@ -77,7 +113,16 @@ window.MOTION_CATALOG=[
     "description": "Transição de blur intenso para nitidez com escala suave.",
     "inspiration": "",
     "prompt": "Implemente reveal blur-to-sharp em CSS puro: titulo de 44px comeca com filter: blur(18 * intensidade px) e transform: scale(1 + 0.15 * intensidade); botao 'Revelar' aplica blur(0) e scale(1) com transition de filter e transform durando 1.2 / velocidade segundos. Recalcular a transicao a cada clique usando os valores atuais dos sliders. Sem bibliotecas. Aceite: foco chega suave sem salto, texto final perfeitamente nitido, e repetir a demo (reabrir) restaura o estado borrado inicial.",
-    "code": "/* ML-005 Blur to Sharp Reveal — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-005 Blur to Sharp Reveal — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Revelação de foto de resultado em estética, fotografia e antes e depois: a imagem entra borrada e ganha foco na seção ou no clique.",
+    "contraindicacoes": "Evitar em imagem com texto pequeno dentro, porque o trecho borrado fica ilegível. Evitar repetir em várias seções da mesma página, pois o truque perde força.",
+    "combinacoes": [
+      "ML-016",
+      "ML-020",
+      "ML-012"
+    ],
+    "conversao": "O foco progressivo prende o olho até a imagem ficar nítida e valoriza fotos de resultado, que são prova de qualidade nesses segmentos. Bom perto de depoimentos.",
+    "alternativa": "ML-016 (texto que sobe em cascata) dá entrada elegante com CSS puro quando não há foto boa para revelar."
   },
   {
     "id": "ML-006",
@@ -93,7 +138,16 @@ window.MOTION_CATALOG=[
     "description": "Três camadas com velocidades diferentes criando profundidade.",
     "inspiration": "",
     "prompt": "Implemente parallax de 3 camadas dentro de um palco de 220px com overflow hidden: cada camada tem data-l com fator 0.3, 0.7 e 1.4; um range interno de 0 a 100 desloca cada camada com transform: translateX(-valor * fator px) no evento input. Usar transform (nunca left/top) para nao gerar layout. Controles globais nao se aplicam (controls: none). Aceite: a camada frontal se move cerca de 4.6x mais que a de fundo, sem barras de rolagem e sem erro de console.",
-    "code": "/* ML-006 Parallax Multicamadas — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-006 Parallax Multicamadas — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Fundo de seção em página de turismo, hotel ou produto outdoor: paisagem em camadas que se movem em ritmos diferentes durante a rolagem.",
+    "contraindicacoes": "Evitar atrás de texto longo, porque o fundo em movimento briga com a leitura. Evitar em página institucional sóbria, como advocacia ou contabilidade.",
+    "combinacoes": [
+      "ML-007",
+      "ML-016",
+      "ML-010"
+    ],
+    "conversao": "Dá profundidade e sensação de página bem produzida sem pesar no carregamento. O efeito é ambiente: quem converte é o texto sobre ele, que precisa de contraste garantido.",
+    "alternativa": "ML-013 (spotlight) cria foco visual com gradiente CSS, sem camadas nem JS de scroll."
   },
   {
     "id": "ML-007",
@@ -109,7 +163,16 @@ window.MOTION_CATALOG=[
     "description": "Storytelling com capítulos que mudam sozinhos conforme o scroll interno: indicador, texto e destaque acompanham a rolagem.",
     "inspiration": "",
     "prompt": "Implemente storytelling com capitulos DINAMICOS durante o scroll: area interna rolavel de 250px com 4 blocos de capitulo de 170px; no evento scroll, capitulo ativo = clamp(floor((scrollTop + clientHeight/2) / 170), 0, 3) — o capitulo no CENTRO da area visivel, para o ultimo capitulo tambem ativar no fim da rolagem e a interface reage na hora: o painel lateral atualiza titulo e texto do capitulo, os pontos de progresso marcam o ativo e o bloco ativo ganha fundo verde translucido e barra lateral. Sem cliques e sem JS de animacao continua. Controles globais nao se aplicam (controls: none). Ao trocar de demo, o reset de palco restaura todos os estilos. Aceite: rolar ate o terceiro bloco ocupar o centro mostra Capitulo 3 no painel e destaca o bloco 3; no fim da rolagem, o Capitulo 4 ativa.",
-    "code": "/* ML-007 Sticky Storytelling — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-007 Sticky Storytelling — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Seção de processo em página de serviço: como funciona, etapas da obra, jornada do paciente. Os capítulos trocam sozinhos conforme a rolagem.",
+    "contraindicacoes": "Evitar para conteúdo de consulta rápida, como tabela de preços ou prazos. Exige texto curto por capítulo; com texto longo, a troca automática atrapalha.",
+    "combinacoes": [
+      "ML-002",
+      "ML-020",
+      "ML-024"
+    ],
+    "conversao": "Guia o visitante por uma sequência com começo, meio e fim, o que ajuda a vender serviços em etapas e reduz a dúvida sobre como o trabalho acontece. Bom logo antes da seção de orçamento.",
+    "alternativa": "ML-024 (accordion) apresenta as mesmas etapas sob demanda, com custo menor e leitura no ritmo do visitante."
   },
   {
     "id": "ML-008",
@@ -125,7 +188,16 @@ window.MOTION_CATALOG=[
     "description": "Scroll vertical convertido em deslocamento horizontal real do trilho, sem animação automática.",
     "inspiration": "",
     "prompt": "Implemente conversao de scroll vertical em trilho horizontal REAL: area rolavel de 250px com conteudo interno de 1000px de altura; no topo, viewport sticky com overflow hidden e trilho flex de 5 cenas (min-width 210px, gap 12px). No evento scroll, progresso = scrollTop / (scrollHeight - clientHeight) e o trilho recebe transform: translateX(-progresso * (scrollWidth do trilho - largura visivel)) em pixels, sem transition e sem animacao automatica: parou de rolar, o trilho para. Controles globais nao se aplicam (controls: none). Aceite: rolar ate a metade desloca o trilho em cerca de metade do percurso total, mensuravel no transform, sem scroll horizontal da pagina.",
-    "code": "/* ML-008 Horizontal Scroll Drive — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-008 Horizontal Scroll Drive — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Linha do tempo ou vitrine de ambientes em imobiliária, arquitetura e concessionária: rolar para baixo anda com os cards na horizontal.",
+    "contraindicacoes": "Evitar no celular como única forma de ver os itens, porque a rolagem presa pode confundir quem espera descer a página. Evitar com muitos itens, pois o percurso fica longo.",
+    "combinacoes": [
+      "ML-016",
+      "ML-025",
+      "ML-020"
+    ],
+    "conversao": "Cria um momento de vitrine que diferencia a página e expõe vários itens sem ocupar altura. O risco é o visitante não perceber que precisa rolar; sinalize com seta ou texto curto.",
+    "alternativa": "ML-025 (vitrine arrastável) mostra os mesmos cards com arraste direto e controle total do visitante, por custo parecido."
   },
   {
     "id": "ML-009",
@@ -141,7 +213,16 @@ window.MOTION_CATALOG=[
     "description": "Sequência procedural de frames controlada pelo slider/scroll.",
     "inspiration": "",
     "prompt": "Implemente scrub de sequencia em Canvas 2D: range interno de 0 a 59 frames; a cada input, desenhar quadrado #00A651 centrado, rotacionado frame * 0.1 rad e com lado 40 + frame * 3 px, mais o rotulo 'Frame N'. Desenho imediato no evento (sem rAF, sem preload de imagens: os frames sao procedurais). Controles globais nao se aplicam (controls: none). Aceite: arrastar o range percorre os 60 frames em ordem, sem flicker e sem erro de console.",
-    "code": "/* ML-009 Frame Sequence Scrub — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-009 Frame Sequence Scrub — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Página de produto com objeto que gira ou se monta: o visitante arrasta e vê o item de vários ângulos, como tênis, óculos ou máquina.",
+    "contraindicacoes": "Evitar sem imagens reais do produto em sequência; com desenho procedural, o efeito perde o sentido comercial. Sequência de fotos pesa, então evitar em página que precisa abrir instantaneamente.",
+    "combinacoes": [
+      "ML-021",
+      "ML-012",
+      "ML-020"
+    ],
+    "conversao": "Deixa o visitante manusear o produto antes de comprar, o que reduz dúvida sobre forma e acabamento. Funciona perto do preço e do botão de compra, não no topo da página.",
+    "alternativa": "ML-021 (card com tilt 3D) dá sensação de produto em relevo com um único elemento e custo bem menor."
   },
   {
     "id": "ML-010",
@@ -157,7 +238,16 @@ window.MOTION_CATALOG=[
     "description": "Barra de progresso com marquee sincronizado.",
     "inspiration": "",
     "prompt": "Implemente barra de progresso e marquee SINCRONIZADOS no mesmo ciclo CSS: a barra (classe sync-prog) usa @keyframes prog de width 0% a 100% em 12s linear infinite, e a trilha do marquee usa @keyframes mq (translateX 0 a -50%) com a MESMA duracao e o mesmo timing linear infinite, nascendo no mesmo instante. O slider global de velocidade ajusta a animation-duration dos DOIS para 12 / velocidade s via JS, sem recarregar a demo; a intensidade nao se aplica (controls: speed). Sem range interno e sem transition de width. prefers-reduced-motion: animacoes desligadas e a barra exibida cheia (100%). Aceite: a fracao da barra e a fase do marquee avancam juntas (diferenca menor que 15% do ciclo) e mudar a velocidade acelera os dois na hora.",
-    "code": "/* ML-010 Progress Marquee Story — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-010 Progress Marquee Story — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Faixa de marcas atendidas, parceiros ou serviços em qualquer página comercial: a barra mostra o progresso enquanto a faixa anda.",
+    "contraindicacoes": "Evitar duas faixas andando na mesma página, porque o movimento duplo cansa. Evitar com texto que precisa ser lido com calma, como condições de garantia.",
+    "combinacoes": [
+      "ML-004",
+      "ML-006",
+      "ML-020"
+    ],
+    "conversao": "A barra dá sensação de avanço e a faixa expõe nomes e serviços sem ocupar espaço. Efeito de apoio: organiza a página, com impacto indireto na conversão.",
+    "alternativa": "ML-018 (marquee cinético) faz a faixa andar pelo mesmo custo, sem a barra de progresso."
   },
   {
     "id": "ML-011",
@@ -173,7 +263,16 @@ window.MOTION_CATALOG=[
     "description": "Partículas que nascem no cursor e desvanecem.",
     "inspiration": "",
     "prompt": "Implemente trilha de particulas em Canvas 2D: pointermove/pointerdown/touchmove nascem max(1, round(3 * intensidade * velocidade)) particulas na posicao do cursor (teto de 260 vivas), cada uma com velocidade aleatoria +-1.2 cujo PASSO por quadro e multiplicado pela velocidade global (posicao += v * velocidade), vida decaindo 0.016 por quadro e raio max(0.2, 6 * vida * intensidade) — nunca passar raio negativo para arc(). Sem movimento por 14 quadros, um emissor automatico orbita o centro gerando max(1, round(2 * velocidade)) particulas por pulso. Um unico rAF, cancelado no cleanup. prefers-reduced-motion: desenhar uma trilha estatica pre-gerada, sem loop. Aceite: com velocidade 2.5 as particulas se espalham mensuravelmente mais rapido que com 0.2, continuam nascendo apos 5 segundos paradas e seguindo o cursor, sem nenhum erro no console.",
-    "code": "/* ML-011 Particle Cursor Trail — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-011 Particle Cursor Trail — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Hero de página de tecnologia, games ou evento noturno, onde o rastro do cursor vira parte da identidade visual.",
+    "contraindicacoes": "Evitar em página de leitura e formulário: partícula seguindo o cursor distrai onde a pessoa precisa se concentrar. No celular o rastro depende de toque arrastado, então o efeito quase não aparece.",
+    "combinacoes": [
+      "ML-016",
+      "ML-019",
+      "ML-012"
+    ],
+    "conversao": "Aumenta o tempo de exploração do hero e a lembrança da marca. Não aproxima do clique: se o CTA estiver no mesmo hero, deixe uma área limpa ao redor dele.",
+    "alternativa": "ML-014 (ripple de clique) dá resposta visual ao toque com custo mínimo e sem loop contínuo."
   },
   {
     "id": "ML-012",
@@ -189,7 +288,16 @@ window.MOTION_CATALOG=[
     "description": "Botão atraído magneticamente pelo cursor.",
     "inspiration": "",
     "prompt": "Implemente botao magnetico com Pointer Events: no pointermove sobre o palco, calcular dx/dy do cursor ao centro do botao e aplicar transform: translate(dx * 0.25 * intensidade, dy * 0.25 * intensidade) com transition de transform de 0.15s; no mouseleave do palco, zerar o transform. A velocidade global nao se aplica (controls: intensity). Sem bibliotecas. Aceite: o botao e atraido em direcao ao cursor com forca proporcional a intensidade e retorna ao centro ao sair, sem tremor.",
-    "code": "/* ML-012 Magnetic Button — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-012 Magnetic Button — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Botão principal de página premium: orçamento, agendar, falar no WhatsApp. O botão se aproxima do cursor quando ele passa perto.",
+    "contraindicacoes": "Evitar em botões de formulário e checkout, onde previsibilidade vale mais que charme. Evitar em vários botões ao mesmo tempo; o efeito só funciona se for um botão especial por tela.",
+    "combinacoes": [
+      "ML-005",
+      "ML-016",
+      "ML-009"
+    ],
+    "conversao": "Chama o cursor e o dedo para a ação principal e pode aumentar o clique no CTA quando usado em um único botão por página. Em excesso, vira ruído e derruba a confiança.",
+    "alternativa": "ML-014 (ripple) reforça o clique com custo menor e sem mover o botão de lugar."
   },
   {
     "id": "ML-013",
@@ -205,7 +313,16 @@ window.MOTION_CATALOG=[
     "description": "Spotlight radial que segue o cursor revelando texto.",
     "inspiration": "",
     "prompt": "Implemente spotlight com camadas explicitas: (1) conteudo base em texto claro #F5F7F9, z-index 1; (2) veu absoluto inset 0, z-index 2, pointer-events none, com background radial-gradient centrado no cursor: transparente ate 70% do raio R e rgba(5,5,8,.93) em 110% de R, onde R = 150 * intensidade px; (3) rotulo de instrucao z-index 3, fora do veu. O veu fica contido pelo overflow hidden do palco e nunca cobre controles do modal. Atualizar o gradiente no pointermove/touchmove com as coordenadas relativas ao palco. Sem duplicar o texto. A velocidade nao se aplica (controls: intensity). Aceite: dentro do facho o texto esta 100% legivel, fora dele a cena escurece, e o palco da proxima demo abre limpo.",
-    "code": "/* ML-013 Cursor Spotlight — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-013 Cursor Spotlight — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Seção de lançamento ou teaser: capa de curso, produto ainda não revelado ou foto que o visitante ilumina com o cursor antes da abertura oficial.",
+    "contraindicacoes": "Evitar sobre qualquer conteúdo essencial, porque fora do facho o texto fica escondido. Evitar para público idoso ou com baixa visão, que pode não entender a interação.",
+    "combinacoes": [
+      "ML-016",
+      "ML-001",
+      "ML-017"
+    ],
+    "conversao": "Cria curiosidade e faz o visitante explorar a seção inteira com o cursor. Serve para aquecer um lançamento; para venda direta, o conteúdo precisa existir também sem interação.",
+    "alternativa": "ML-005 (blur para foco) sugere revelação com custo parecido, sem esconder o conteúdo."
   },
   {
     "id": "ML-014",
@@ -221,7 +338,16 @@ window.MOTION_CATALOG=[
     "description": "Ondas expansivas a cada clique/toque.",
     "inspiration": "",
     "prompt": "Implemente ripple de clique em JS puro: a cada click no palco, criar um span circular de 20px com borda de 3px #00A651 na posicao do clique e, no proximo rAF, expandir para 180 * intensidade px com transition de 0.7 / velocidade segundos ate opacity 0, removendo o no com setTimeout registrado no cleanup. Multiplos cliques geram ripples independentes. Aceite: ripple nasce exatamente no ponto clicado, expande e some sem deixar nos no DOM, e fechar a demo nao deixa timers pendentes.",
-    "code": "/* ML-014 Ripple Click — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-014 Ripple Click — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Feedback de toque em botões, cards e áreas clicáveis de páginas pensadas para celular: cada toque solta uma onda curta.",
+    "contraindicacoes": "Evitar em área de leitura longa, onde cliques de seleção gerariam ondas sem sentido. Evitar ondas grandes sobre formulários, pois o efeito pode parecer erro visual.",
+    "combinacoes": [
+      "ML-011",
+      "ML-012",
+      "ML-024"
+    ],
+    "conversao": "Confirma o toque e dá sensação de resposta imediata, o que ajuda em páginas com muitos elementos clicáveis. Impacto pequeno e seguro: é acabamento, não argumento de venda.",
+    "alternativa": "É a resposta ao toque mais barata do catálogo; abaixo dela, só a transição CSS de cor e escala no próprio botão, de custo quase zero."
   },
   {
     "id": "ML-015",
@@ -237,7 +363,16 @@ window.MOTION_CATALOG=[
     "description": "Letras que escalam e distorcem ao passar o cursor ou ao toque.",
     "inspiration": "",
     "prompt": "Implemente distorcao de letras com Pointer Events unificados (mouse e toque no mesmo codigo): a palavra DISTORCER e dividida em spans inline-block; no pointerenter (hover) e no pointerdown (toque/clique), aplicar transform: scale(1.6 * intensidade) rotate(-8deg) com transition-duration de 0.15 / velocidade s; no pointerleave, limpar o transform; no toque, manter o efeito por 500ms antes de limpar, para ele ser visivel. Ler velocidade e intensidade no momento do evento. Sem bibliotecas e sem handlers separados de mouseenter/mouseleave. Aceite: cada letra reage individualmente ao cursor e ao toque em viewport mobile, e volta ao normal sem deslocar as vizinhas de forma permanente.",
-    "code": "/* ML-015 Cursor Scale Distortion — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-015 Cursor Scale Distortion — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Palavra de impacto em hero de marca jovem: nome da marca, chamada de evento ou slogan que reage letra a letra ao cursor e ao toque.",
+    "contraindicacoes": "Evitar no título que carrega a informação principal da oferta, porque a distorção prejudica a leitura rápida. Evitar em segmentos formais, onde o efeito parece brincadeira.",
+    "combinacoes": [
+      "ML-018",
+      "ML-019",
+      "ML-011"
+    ],
+    "conversao": "Faz o visitante brincar com a palavra e memorizar a marca. É efeito de identidade, com impacto indireto; a oferta precisa estar escrita de forma clara logo abaixo.",
+    "alternativa": "ML-016 (split reveal) anima o mesmo título com entrada em cascata, custo igual e leitura preservada."
   },
   {
     "id": "ML-016",
@@ -253,7 +388,17 @@ window.MOTION_CATALOG=[
     "description": "Texto dividido em letras com reveal escalonado.",
     "inspiration": "",
     "prompt": "Implemente split text reveal: a palavra REVELAR vira spans inline-block com opacity 0 e translateY(30px), animados por @keyframes up (para opacity 1 e transform none) com duracao 0.6s e delay de i * 0.09 / velocidade segundos por letra, fill forwards. A intensidade nao se aplica (controls: speed). prefers-reduced-motion: renderizar as letras ja visiveis, sem animacao e sem opacity 0 (o texto nunca pode ficar invisivel). Aceite: letras sobem em cascata e terminam todas visiveis; com reduced motion, a palavra aparece completa de imediato.",
-    "code": "/* ML-016 Split Text Reveal — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-016 Split Text Reveal — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Título principal de qualquer página comercial: hero de serviço, chamada de seção, nome de produto. As letras sobem em cascata na entrada.",
+    "contraindicacoes": "Evitar em títulos muito longos, porque a cascata demora e atrasa a leitura. Evitar repetir em todos os títulos da página; reserve para um ou dois momentos.",
+    "combinacoes": [
+      "ML-001",
+      "ML-002",
+      "ML-005",
+      "ML-012"
+    ],
+    "conversao": "Dá entrada profissional ao título e orienta o olho para a frase que vende. É a animação de menor risco do catálogo: leve, legível e sem esconder conteúdo.",
+    "alternativa": "É a opção de entrada mais barata do catálogo; abaixo dela, só o título estático com uma transição CSS de opacidade."
   },
   {
     "id": "ML-017",
@@ -269,7 +414,16 @@ window.MOTION_CATALOG=[
     "description": "Embaralhamento de caracteres resolvendo para a frase final.",
     "inspiration": "",
     "prompt": "Implemente text scramble com setInterval de 50 / velocidade ms: a cada tick, revelar 0.5 caractere a mais da palavra SATOTECH e preencher o restante com glifos aleatorios de 'ABCDEF0123456789#', ate resolver por completo. Obrigatorio: guarda de instancia — novo clique em Embaralhar cancela o intervalo anterior antes de criar outro, e o cleanup ao fechar limpa o intervalo ativo. A intensidade nao se aplica (controls: speed). prefers-reduced-motion: exibir direto o texto final, sem embaralhar. Aceite: clicar 3 vezes seguidas nao acelera a animacao (um unico temporizador) e o texto final e sempre SATOTECH.",
-    "code": "/* ML-017 Text Scramble — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-017 Text Scramble — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Troca de palavras em hero de tecnologia, segurança ou dados: o termo embaralha e resolve para a palavra final, como serviços que se alternam.",
+    "contraindicacoes": "Evitar na palavra que carrega preço ou benefício principal, porque durante o embaralhe ela fica ilegível. Evitar em páginas para público que lê devagar.",
+    "combinacoes": [
+      "ML-013",
+      "ML-032",
+      "ML-020"
+    ],
+    "conversao": "Segura o olhar até a palavra resolver e combina com marcas técnicas. O efeito é de estilo; a frase final precisa ficar parada tempo suficiente para ser lida.",
+    "alternativa": "ML-016 (split reveal) entrega o título pelo mesmo custo e sem período ilegível."
   },
   {
     "id": "ML-018",
@@ -285,7 +439,16 @@ window.MOTION_CATALOG=[
     "description": "Marquee infinito cinético com duas direções.",
     "inspiration": "",
     "prompt": "Implemente marquee cinetico CSS com duas trilhas: linha principal de 44px em caixa alta e linha secundaria de 22px com animation-direction: reverse, ambas com @keyframes de translateX(0 -> -50%) e conteudo duplicado para loop continuo, duracao base de 12s. O slider global de velocidade ajusta animation-duration para 12 / velocidade segundos via JS, sem reiniciar a demo; intensidade nao se aplica (controls: speed). prefers-reduced-motion: animation none nas duas trilhas. Aceite: loop sem salto visivel, direcoes opostas, e a velocidade muda na hora ao arrastar o slider.",
-    "code": "/* ML-018 Kinetic Marquee Infinito — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-018 Kinetic Marquee Infinito — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Faixa de serviços, bairros atendidos ou palavras da marca entre seções, em páginas de comércio local, moda e eventos.",
+    "contraindicacoes": "Evitar faixa com frase longa ou informação que precisa ser lida por completo, porque ela passa andando. Evitar perto de vídeo ou de outra animação contínua.",
+    "combinacoes": [
+      "ML-015",
+      "ML-019",
+      "ML-024"
+    ],
+    "conversao": "Preenche a página com ritmo e repete os termos que a marca quer fixar, como serviços e área de atendimento. Impacto de presença, não de clique; mantenha a velocidade baixa.",
+    "alternativa": "ML-010 usa a mesma faixa com barra de progresso sincronizada, pelo mesmo custo."
   },
   {
     "id": "ML-019",
@@ -301,7 +464,16 @@ window.MOTION_CATALOG=[
     "description": "Gradiente animado percorrendo a tipografia.",
     "inspiration": "",
     "prompt": "Implemente texto com gradiente animado em CSS puro: linear-gradient de 90deg (#00A651, #00c2a8, #2196f3, #00A651) com background-size 300% 100%, background-clip: text e color transparent, animando background-position em 4s linear infinite. O slider global de velocidade ajusta animation-duration para 4 / velocidade segundos via JS; intensidade nao se aplica (controls: speed). Palco claro (classe light). prefers-reduced-motion: gradiente estatico (animation none) com o texto legivel. Aceite: o gradiente percorre o titulo continuamente e para sob reduced motion sem sumir.",
-    "code": "/* ML-019 Animated Gradient Text — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-019 Animated Gradient Text — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Uma palavra de destaque no título: o benefício principal ou o nome da campanha, em páginas de estética, tecnologia e cursos.",
+    "contraindicacoes": "Evitar no título inteiro, porque gradiente animado em texto longo cansa e reduz o contraste. Evitar sobre fundo claro sem conferir o contraste das cores claras do gradiente.",
+    "combinacoes": [
+      "ML-015",
+      "ML-018",
+      "ML-003"
+    ],
+    "conversao": "Puxa o olho para a palavra certa do título, que deve ser o benefício, não uma palavra decorativa. Bem dosado, faz a leitura começar pelo ponto forte da oferta.",
+    "alternativa": "ML-016 (split reveal) destaca o título por movimento de entrada, com CSS do mesmo peso e sem gradiente."
   },
   {
     "id": "ML-020",
@@ -317,7 +489,17 @@ window.MOTION_CATALOG=[
     "description": "Contadores animados com morph de números e métricas.",
     "inspiration": "",
     "prompt": "Implemente 3 contadores (120 projetos, 98% satisfacao, 35 animacoes) com setInterval de 40 / velocidade ms e passo ceil(alvo / 40) ate travar no valor exato. Obrigatorio: guarda de temporizadores — clicar em Contar de novo cancela TODOS os intervalos anteriores e zera os numeros antes de recomecar; o cleanup ao fechar limpa todos. A intensidade nao se aplica (controls: speed). prefers-reduced-motion: ao clicar em Contar, os tres numeros vao DIRETO ao valor final, sem intervalo animado. Aceite: cliques repetidos nunca aceleram a contagem, os 3 numeros terminam exatamente nos alvos, e fechar no meio nao deixa intervalo rodando.",
-    "code": "/* ML-020 Counter Morph — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-020 Counter Morph — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Faixa de números de prova: anos de experiência, clientes atendidos, obras entregues, avaliação média. Fica abaixo do hero ou antes do formulário de orçamento.",
+    "contraindicacoes": "Evitar com números que a empresa não pode comprovar; contador com número inventado destrói a confiança se for questionado. Evitar contar até valores pequenos demais, que enfraquecem a prova.",
+    "combinacoes": [
+      "ML-002",
+      "ML-005",
+      "ML-007",
+      "ML-017"
+    ],
+    "conversao": "É a animação com relação mais direta com a venda: número que sobe vira prova rápida e reduz a desconfiança antes do contato. Só usar com dados reais do cliente.",
+    "alternativa": "Números estáticos bem formatados custam zero e funcionam quase igual; ML-023 (barra de progresso) é outra forma leve de mostrar avanço."
   },
   {
     "id": "ML-021",
@@ -333,7 +515,16 @@ window.MOTION_CATALOG=[
     "description": "Card premium com tilt 3D e brilho dinâmico.",
     "inspiration": "",
     "prompt": "Implemente card com tilt 3D e BRILHO DINAMICO: no pointermove sobre o card de 240x160px, normalizar o cursor para 0..1 (fx, fy) e -0.5..0.5 (x, y); aplicar transform: perspective(600px) rotateY(x * 24 * intensidade deg) rotateX(-y * 24 * intensidade deg) com transition de transform de 0.25 / velocidade s recalculada a cada movimento (a velocidade suaviza a resposta em tempo real). Uma camada de brilho interna (radial-gradient de 120px, branco 0.55 para transparente em 70%) tem o centro posicionado em fx/fy por cento e segue o cursor junto com o tilt. No mouseleave, limpar o transform e recentralizar o brilho sem opacidade. Sem bibliotecas. Aceite: o card inclina nos dois eixos, o foco de luz acompanha o cursor (o centro do gradiente muda com a posicao) e tudo volta ao sair, sem angulo residual.",
-    "code": "/* ML-021 3D Tilt Card — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-021 3D Tilt Card — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Card de produto, plano ou depoimento em destaque: o card inclina e o brilho segue o cursor, com cara de peça premium.",
+    "contraindicacoes": "Evitar em grades com muitos cards, porque tilt em tudo vira bagunça e pesa no uso com o dedo. Evitar em card com texto longo, difícil de ler inclinado.",
+    "combinacoes": [
+      "ML-003",
+      "ML-009",
+      "ML-016"
+    ],
+    "conversao": "Valoriza um item específico, como o plano recomendado ou o produto carro-chefe, e segura o cursor sobre ele. Usar em um card por seção, de preferência o que a empresa mais quer vender.",
+    "alternativa": "ML-012 (botão magnético) concentra o efeito premium só no botão do card, com custo menor."
   },
   {
     "id": "ML-022",
@@ -349,7 +540,16 @@ window.MOTION_CATALOG=[
     "description": "Menu fullscreen com links escalonados.",
     "inspiration": "",
     "prompt": "Implemente menu fullscreen DENTRO do palco: o botao 'Abrir menu fullscreen' e o painel do menu sao criados no mesmo fluxo da demo — o painel e um div irmao criado e anexado diretamente ao palco (position absolute, inset 0, z-index 6), nunca movido de um contêiner para outro. Abrir adiciona a classe open (display flex) e move o foco para o botao Fechar; os 3 links entram com opacity/translateY e transition-delay escalonado de 0s, 0.08s e 0.16s. Fechar remove a classe e devolve o foco ao botao Abrir. Links sao demonstrativos (preventDefault). Controles globais nao se aplicam (controls: none). Aceite: abrir e fechar funcionam sem nenhum erro de referencia no console, e o foco vai e volta corretamente.",
-    "code": "/* ML-022 Fullscreen Animated Menu — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-022 Fullscreen Animated Menu — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Menu de site institucional com poucas seções e identidade forte: portfólio, escritório de arquitetura, restaurante com cardápio curto.",
+    "contraindicacoes": "Evitar em loja com muitas categorias, onde o menu precisa ser escaneável e rápido. Evitar quando o público é majoritariamente idoso ou pouco familiarizado com menu escondido.",
+    "combinacoes": [
+      "ML-016",
+      "ML-018",
+      "ML-024"
+    ],
+    "conversao": "O menu em tela cheia dá palco para as seções e pode destacar uma página de destino, como orçamentos. O custo é um clique a mais até o conteúdo, então os itens precisam ser poucos e óbvios.",
+    "alternativa": "ML-024 (accordion) organiza muitas opções em pouco espaço, com custo menor e sem tela cheia."
   },
   {
     "id": "ML-023",
@@ -365,7 +565,16 @@ window.MOTION_CATALOG=[
     "description": "Tela de carregamento cinematográfica com progresso.",
     "inspiration": "",
     "prompt": "Implemente tela de loading com barra de progresso: setInterval de 30 / velocidade ms somando 2% por tick ate 100%, atualizando width da barra e o texto de porcentagem juntos. Obrigatorio: guarda de instancia — clicar em Reproduzir durante uma execucao cancela o intervalo anterior, zera barra e texto e recomeca; ao chegar em 100% o intervalo se encerra sozinho; o cleanup ao fechar limpa o intervalo. A intensidade nao se aplica (controls: speed). prefers-reduced-motion: ao clicar em Reproduzir, barra e texto vao DIRETO a 100%, sem intervalo animado. Aceite: cliques repetidos nunca aceleram o progresso, a barra termina exatamente em 100% e para.",
-    "code": "/* ML-023 Cinematic Loading Screen — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-023 Cinematic Loading Screen — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Transição curta entre etapas reais: envio de formulário, cálculo de orçamento ou abertura de galeria pesada, com barra que mostra o avanço.",
+    "contraindicacoes": "Nunca usar como enfeite na abertura de página comum; loading falso em site rápido irrita e aumenta o abandono. Evitar barra que não corresponde a um processo de verdade.",
+    "combinacoes": [
+      "ML-020",
+      "ML-010",
+      "ML-016"
+    ],
+    "conversao": "Quando acompanha um processo real, reduz a ansiedade da espera e o abandono no meio do envio. Como decoração, o efeito se inverte e prejudica a conversão.",
+    "alternativa": "ML-010 (barra sincronizada com marquee) mostra progresso de leitura pelo mesmo custo, sem fingir carregamento."
   },
   {
     "id": "ML-024",
@@ -381,7 +590,17 @@ window.MOTION_CATALOG=[
     "description": "Accordion suave com altura animada.",
     "inspiration": "",
     "prompt": "Implemente accordion de 3 itens com animacao por max-height: painel fechado com max-height 0 e overflow hidden; ao clicar no cabecalho, alternar entre 0 e 120px com transition-duration de 0.4 / velocidade segundos definida no momento do clique. Itens independentes (um nao fecha o outro). A intensidade nao se aplica (controls: speed). Palco claro (classe light). Sem bibliotecas. Aceite: abrir e fechar e suave, sem salto de layout, e cada painel responde ao proprio botao.",
-    "code": "/* ML-024 Animated Accordion — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-024 Animated Accordion — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Perguntas frequentes, detalhes de serviço e condições comerciais em qualquer página de venda: abre e fecha suave, sem saltos.",
+    "contraindicacoes": "Evitar esconder no accordion a informação que decide a compra, como preço e prazo; isso deve ficar visível. Evitar respostas muito longas, que empurram a página a cada abertura.",
+    "combinacoes": [
+      "ML-001",
+      "ML-004",
+      "ML-007",
+      "ML-014"
+    ],
+    "conversao": "Tira dúvidas sem tirar o visitante da página e mantém o formulário sempre perto. É componente de apoio que reduz objeções, especialmente em serviços com muitas condições.",
+    "alternativa": "É o componente mais barato do catálogo para conteúdo expansível; sem JS, o elemento details do HTML faz o papel com animação limitada."
   },
   {
     "id": "ML-025",
@@ -397,7 +616,16 @@ window.MOTION_CATALOG=[
     "description": "Vitrine arrastável horizontal com inércia real por Pointer Events. Com prefers-reduced-motion, a inércia é desligada e ela para onde solta.",
     "inspiration": "",
     "prompt": "Implemente vitrine com arraste real por Pointer Events (sem depender de overflow-x): viewport com overflow hidden e trilho interno em flex (6 itens de 170px, gap 12px) movido por transform: translateX(pos). pointerdown captura o ponteiro (setPointerCapture) e registra inicio; pointermove atualiza pos com clamp entre -(scrollWidth - clientWidth) e 0 e calcula velocidade (dx/dt * 16); pointerup/pointercancel libera e dispara inercia via rAF proprio: pos += vel, vel *= 0.94, ate |vel| < 0.2, com clamp nas bordas. A intensidade multiplica a velocidade de saida da inercia; a velocidade global nao se aplica (controls: intensity). touch-action: pan-y para arrastar na horizontal sem bloquear o scroll vertical da pagina. Cleanup cancela o rAF de inercia. prefers-reduced-motion: a inercia e DESABILITADA — ao soltar, a velocidade e zerada e a vitrine para exatamente onde foi solta; a ficha declara isso e a demo avisa no proprio texto quando a preferencia esta ativa. Aceite: arrastar com mouse e com toque move a vitrine, soltar continua o movimento com inercia e para nas bordas, sem erro de console.",
-    "code": "/* ML-025 Draggable Showcase — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-025 Draggable Showcase — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Vitrine de fotos ou produtos que não cabem na tela: cardápio visual, ambientes de um imóvel, modelos de veículos. O visitante arrasta com o dedo ou o mouse.",
+    "contraindicacoes": "Evitar como única vitrine no desktop sem setas ou dica visual, porque parte do público não percebe o arraste. Evitar com itens de clique imediato, pois o arraste pode disparar cliques por engano.",
+    "combinacoes": [
+      "ML-008",
+      "ML-016",
+      "ML-020"
+    ],
+    "conversao": "No celular, o arraste é o gesto natural e expõe mais itens sem alongar a página. Com a inércia certa, a vitrine parece aplicativo e aumenta o número de itens vistos por visita.",
+    "alternativa": "ML-008 (scroll horizontal dirigido) mostra a mesma sequência usando a rolagem da página, sem gesto de arraste."
   },
   {
     "id": "ML-026",
@@ -413,7 +641,16 @@ window.MOTION_CATALOG=[
     "description": "Campo de partículas com projeção 3D em canvas.",
     "inspiration": "",
     "prompt": "Implemente campo de 160 particulas com projecao 3D em Canvas 2D: cada particula tem x, y em -1..1 e z em 0.3..2.3; a cada quadro o angulo avanca 0.008 * velocidade, aplica rotacao simplificada no plano x/z e projeta com escala 180 / (2 + z); o raio desenhado escala com intensidade (deslocamento horizontal * 120 * intensidade). Alpha por profundidade (0.9 - z * 0.25), cor #00A651. Um unico rAF com cleanup. prefers-reduced-motion: um unico quadro estatico. Aceite: o campo gira continuamente com sensacao de profundidade e sem erro de console.",
-    "code": "/* ML-026 3D Particles Field — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-026 3D Particles Field — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Fundo de hero em página de tecnologia, software ou evento de games: campo de pontos girando dá profundidade atrás do título.",
+    "contraindicacoes": "Evitar no celular e em páginas que precisam abrir rápido: é o item mais pesado do grupo de canvas e roda em loop contínuo. Evitar atrás de texto pequeno.",
+    "combinacoes": [
+      "ML-016",
+      "ML-019",
+      "ML-033"
+    ],
+    "conversao": "Cria clima de produto tecnológico e segura o olhar no hero. O custo é desempenho: se a página vende por formulário, teste o impacto no tempo de abertura antes de adotar.",
+    "alternativa": "ML-029 (globo de pontos) tem clima parecido com custo médio; para custo baixo, ML-033 (plasma) roda em shader com performance leve."
   },
   {
     "id": "ML-027",
@@ -429,7 +666,16 @@ window.MOTION_CATALOG=[
     "description": "Ondas senoidais sobrepostas estilo shader em Canvas 2D.",
     "inspiration": "",
     "prompt": "Implemente 5 ondas senoidais sobrepostas em Canvas 2D estilo shader: para cada onda k (0..4), cor hsl(200 + k*30, 80%, 60%), caminho com y = centro + sin(px * 0.015 + t + k) * 34 * intensidade * sin(k+1), passo de 4px; t avanca 0.04 * velocidade por quadro. Um unico rAF com cleanup. prefers-reduced-motion: um unico quadro estatico. Aceite: as ondas se cruzam fluidamente, a amplitude responde a intensidade e a fase a velocidade, sem erro de console.",
-    "code": "/* ML-027 Sine Wave Shader-Like — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-027 Sine Wave Shader-Like — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Fundo animado de seção em página de áudio, música, dados ou bem-estar: ondas sobrepostas em movimento contínuo e calmo.",
+    "contraindicacoes": "Evitar atrás de formulários e tabelas, porque a linha em movimento compete com campos e números. Evitar cores vibrantes em marca sóbria.",
+    "combinacoes": [
+      "ML-016",
+      "ML-030",
+      "ML-020"
+    ],
+    "conversao": "Mantém a seção viva sem pedir interação e combina com temas de som, sinal e fluxo. Impacto de ambiente: sustenta a permanência, sem efeito direto no clique.",
+    "alternativa": "ML-030 (aurora) troca as linhas por manchas de cor com custo parecido; mais leve, ML-019 anima só o texto da seção."
   },
   {
     "id": "ML-028",
@@ -445,7 +691,16 @@ window.MOTION_CATALOG=[
     "description": "Cubo 3D puro em CSS com rotação interativa.",
     "inspiration": "",
     "prompt": "Implemente cubo 3D em CSS puro: cena com perspective 600px, cubo de 120px com transform-style: preserve-3d e 6 faces posicionadas com rotate/translateZ(60px), animacao spin linear infinite de 8s (rotateX e rotateY 360deg). O slider global de velocidade ajusta animation-duration para 8 / velocidade segundos via JS; intensidade nao se aplica (controls: speed). Faces translucidas rgba(0,166,81,.35) com borda #00A651 e rotulo. prefers-reduced-motion: cubo parado (animation none) mostrando 3 faces. Aceite: rotacao continua sem tremor e sem JS de animacao.",
-    "code": "/* ML-028 CSS 3D Cube — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-028 CSS 3D Cube — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Ícone animado ou selo em página de produto com várias faces: sabores, cores, etapas ou diferenciais, um em cada face do cubo.",
+    "contraindicacoes": "Evitar como elemento principal de hero, porque o cubo é pequeno e decorativo demais para carregar a oferta. Evitar texto longo nas faces, que gira e fica ilegível.",
+    "combinacoes": [
+      "ML-016",
+      "ML-021",
+      "ML-024"
+    ],
+    "conversao": "Serve como detalhe de capricho que sinaliza cuidado com a página. Impacto comercial baixo e declarado: não substitui foto do produto nem argumento de venda.",
+    "alternativa": "ML-021 (tilt) mostra o produto ou card com relevo e custo parecido, com leitura melhor que a das faces do cubo."
   },
   {
     "id": "ML-029",
@@ -461,7 +716,16 @@ window.MOTION_CATALOG=[
     "description": "Globo de pontos rotativo projetado em canvas. Melhor em desktop.",
     "inspiration": "",
     "prompt": "Implemente globo de 260 pontos em Canvas 2D: distribuicao esferica por espiral de Fibonacci (theta = i * 2.4, phi = acos(1 - 2 * (i + 0.5) / 260)), raio 110 * intensidade, rotacao em torno do eixo Y avancando 0.01 * velocidade por quadro; desenhar so pontos com z > -0.4, com alpha 0.3 + z * 0.5 em verde SatoTech. Um unico rAF com cleanup. Declarar mobile: false (experiencia pensada para desktop). prefers-reduced-motion: um unico quadro estatico. Aceite: esfera legivel girando com frente e fundo diferenciados por alpha.",
-    "code": "/* ML-029 Point Globe Canvas — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-029 Point Globe Canvas — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Hero ou seção institucional de empresa que atende várias regiões ou países: logística, software, importação e cursos com alunos de fora.",
+    "contraindicacoes": "Evitar em página pensada primeiro para celular, porque a experiência é de desktop e o globo perde presença em tela pequena. Evitar se a empresa atende só um bairro, pois o globo promete um alcance que não existe.",
+    "combinacoes": [
+      "ML-016",
+      "ML-020",
+      "ML-032"
+    ],
+    "conversao": "Comunica alcance e estrutura em segundos, o que ajuda empresas que vendem para fora da região. A promessa visual precisa ser verdade, senão vira desconfiança.",
+    "alternativa": "ML-026 (campo de partículas) dá clima espacial parecido com outra forma; mais leve e com mobile, ML-030 (aurora) cobre o fundo sem prometer alcance."
   },
   {
     "id": "ML-030",
@@ -477,7 +741,16 @@ window.MOTION_CATALOG=[
     "description": "Aurora boreal com gradientes animados e blur.",
     "inspiration": "",
     "prompt": "Implemente aurora em Canvas 2D com 4 gradientes radiais sobrepostos: centros orbitando com sin(t + i), matizes hsl(140 + i*50 + t*20, 90%, 60%) e alpha de pico min(1, 0.5 * intensidade); t avanca 0.01 * velocidade por quadro e o fundo e limpo a cada quadro (sem rastro acumulado). Um unico rAF com cleanup. prefers-reduced-motion: um unico quadro estatico. Aceite: manchas de cor se movem lentamente como aurora, a intensidade muda o brilho visivelmente, sem erro de console.",
-    "code": "/* ML-030 Aurora Gradient — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-030 Aurora Gradient — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Fundo de hero ou de seção de fechamento em marcas de bem-estar, estética, tecnologia e eventos: manchas de cor lentas atrás do texto.",
+    "contraindicacoes": "Evitar atrás de texto sem camada de escurecimento, porque a mancha clara derruba o contraste. Evitar em marca de paleta rígida, pois a aurora mistura matizes fora dela.",
+    "combinacoes": [
+      "ML-027",
+      "ML-016",
+      "ML-019"
+    ],
+    "conversao": "Dá acabamento de página cara com movimento calmo, que não disputa com o CTA. Boa como fundo do bloco final de chamada, onde o clima ajuda a fechar a visita.",
+    "alternativa": "ML-033 (plasma) produz fundo vivo em shader com performance leve e controle maior da paleta."
   },
   {
     "id": "ML-031",
@@ -493,7 +766,16 @@ window.MOTION_CATALOG=[
     "description": "Imagem procedural em textura WebGL que ondula em volta do cursor: ripple senoidal com decaimento exponencial pela distancia, mais uma ondulação ambiente no centro.",
     "inspiration": "",
     "prompt": "Implemente distorcao ripple em WebGL1 real: textura procedural 1024x640 desenhada em Canvas 2D (gradiente verde SatoTech, grade, circulos de luz, tipografia) enviada com texImage2D. Fragment shader recebe u_tex, u_time, u_mouse (coordenadas com Y invertido), u_intensity e u_res; o deslocamento de UV e dir * sin(dist * 36 - u_time * 5) * 0.012 * intensidade * exp(-dist * 2.6), com a distancia corrigida pelo aspecto, mais ondulacao ambiente de 0.004 em volta do centro. Valide COMPILE_STATUS e LINK_STATUS; sem WebGL ou com shader invalido, mostrar fallback estatico em gradiente CSS com aviso. Velocidade escala u_time. prefers-reduced-motion: desenhar um unico quadro. Aceite: a imagem ondula em volta do cursor sem deslocar as bordas para fora, sem erro de console, e o cleanup libera textura, buffer e programa.",
-    "code": "/* ML-031 Ripple Distortion WebGL — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-031 Ripple Distortion WebGL — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Hero interativo de marca com arte forte: portfólio criativo, turismo, bebida e moda, onde a imagem ondula em volta do cursor.",
+    "contraindicacoes": "Evitar sobre foto de produto com leitura precisa e em página de resposta direta, onde o hero precisa entregar a oferta em um segundo. Exige WebGL; sem ele, cai para imagem estática.",
+    "combinacoes": [
+      "ML-016",
+      "ML-012",
+      "ML-020"
+    ],
+    "conversao": "Faz o visitante tocar a imagem principal e lembrar da marca. Como na ML-001, pede CTA fora da área do efeito e título legível mesmo com a ondulação.",
+    "alternativa": "ML-003 (distorção em canvas 2D) entrega ondulação parecida sem WebGL, com compatibilidade maior e custo parecido."
   },
   {
     "id": "ML-032",
@@ -509,7 +791,16 @@ window.MOTION_CATALOG=[
     "description": "Campo de fluxo procedural em fragment shader puro: ruído FBM de 5 oitavas advectado por um campo de vetores, na paleta verde SatoTech, com brilho que segue o cursor.",
     "inspiration": "",
     "prompt": "Implemente flow field em fragment shader puro (WebGL1, sem texturas): hash e noise de valor proprios, fbm de 5 oitavas; o campo de fluxo combina fbm(p + t) e fbm(p + (5.2, 1.3) - t) com t = u_time * 0.15, e a amostra final e fbm(p + fluxo * 1.5 * intensidade + (t, -t)). Paleta por smoothstep em ordem crescente: fundo #050f08 para verde #00A651 e pontos de luz #00D98C. Brilho adicional de cursor com 1.0 - smoothstep(0.0, 0.45, distancia) (nunca smoothstep invertido). Valide compilacao e link; fallback estatico CSS se falhar. Velocidade escala u_time. prefers-reduced-motion: um unico quadro em t fixo. Aceite: o padrao flui como correnteza continua, sem bandas nem erro de console.",
-    "code": "/* ML-032 Flow Field Shader — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-032 Flow Field Shader — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Fundo de hero em tecnologia, dados, energia ou sustentabilidade: correnteza de ruído que combina com temas de fluxo e movimento contínuo.",
+    "contraindicacoes": "Evitar atrás de formulário. Evitar como elemento principal em página que precisa abrir em conexão lenta, porque shader em tela cheia consome GPU o tempo todo.",
+    "combinacoes": [
+      "ML-017",
+      "ML-016",
+      "ML-029"
+    ],
+    "conversao": "Sustenta a identidade de marca técnica e dá sensação de produto vivo. É fundo, não argumento: o ganho é de percepção, e o texto continua responsável pela venda.",
+    "alternativa": "ML-027 (ondas em canvas 2D) sugere fluxo com custo parecido e sem shader; ML-030 (aurora) é a opção mais calma."
   },
   {
     "id": "ML-033",
@@ -525,7 +816,16 @@ window.MOTION_CATALOG=[
     "description": "Plasma clássico em fragment shader puro: soma de quatro senos (horizontal, vertical, diagonal e radial) mapeada para a paleta verde SatoTech, sem nenhuma textura.",
     "inspiration": "",
     "prompt": "Implemente plasma em fragment shader puro (WebGL1): v = sin(x * 3 + t) + sin(y * 4 - t * 1.3) + sin((x + y) * 2 + t * 0.7) + sin(distancia ao centro * 5 - t), com t = u_time * 0.6 e UV corrigido pelo aspecto; normalize v para 0..1 e mapeie com smoothstep crescentes para a paleta #03150a -> #00A651 -> #59F2A6, com o trecho claro multiplicado pela intensidade (limitada a 1.5). Sem texturas, sem geometria alem do quad. Valide compilacao e link; fallback estatico CSS se falhar. Velocidade escala u_time. prefers-reduced-motion: um unico quadro. Aceite: o plasma pulsa organicamente em tela cheia a 60fps, sem erro de console.",
-    "code": "/* ML-033 Plasma Aurora Shader — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-033 Plasma Aurora Shader — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Fundo de hero ou de tela de espera em tecnologia, games e eventos: plasma pulsante na paleta da marca, em tela cheia e barato de rodar.",
+    "contraindicacoes": "Evitar em segmentos de confiança e sobriedade, como saúde, direito e finanças, onde o fundo pulsante passa a impressão errada. Evitar atrás de texto longo.",
+    "combinacoes": [
+      "ML-026",
+      "ML-016",
+      "ML-018"
+    ],
+    "conversao": "Entre os fundos em shader, é o de melhor relação entre impacto e custo: tela cheia viva com performance leve. Usar com camada escura sobre o texto para não perder a leitura.",
+    "alternativa": "ML-030 (aurora em canvas) é mais suave e dispensa WebGL, ao custo de um pouco mais de CPU."
   },
   {
     "id": "ML-034",
@@ -541,7 +841,16 @@ window.MOTION_CATALOG=[
     "description": "Esfera desenhada analiticamente no fragment shader: normal por raycast de disco, difusa animada, especular e anel de Fresnel verde cuja intensidade responde ao slider; o cursor move a luz.",
     "inspiration": "",
     "prompt": "Implemente esfera Fresnel em fragment shader puro (WebGL1): UV em -1..1 corrigido pelo aspecto; fora do disco (r2 > 1) desenhar o fundo em gradiente; dentro, z = sqrt(1 - r2) e normal = normalize(uv, z). Luz = mistura 50/50 entre direcao animada pelo tempo (cos(t * 0.7) * 0.8, 0.6, 0.8) e direcao do cursor; difusa de Lambert, especular de Blinn-Phong com expoente 48 e Fresnel pow(1 - z, 2.2) somado em verde (0.2, 1.0, 0.55) * intensidade. Valide compilacao e link; fallback estatico CSS se falhar. Velocidade escala a orbita da luz. prefers-reduced-motion: um unico quadro. Aceite: esfera com volume convincente, anel de Fresnel visivel nas bordas e luz seguindo o cursor, sem erro de console.",
-    "code": "/* ML-034 Fresnel Sphere WebGL — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-034 Fresnel Sphere WebGL — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Elemento central de hero em produto digital, cosmético ou tecnologia: uma esfera com luz que segue o cursor, como objeto flutuando na página.",
+    "contraindicacoes": "Evitar quando há foto real do produto para mostrar; a esfera é abstrata e não substitui o item vendido. Evitar em página cheia de elementos, pois ela pede espaço e silêncio visual.",
+    "combinacoes": [
+      "ML-016",
+      "ML-012",
+      "ML-020"
+    ],
+    "conversao": "Cria um ponto focal único e memorável, útil em lançamento de produto ainda sem foto final. A luz que segue o cursor convida a explorar antes de ler a oferta.",
+    "alternativa": "ML-021 (tilt 3D) dá objeto com relevo e brilho usando a foto ou arte real do produto, com custo parecido."
   },
   {
     "id": "ML-035",
@@ -557,6 +866,15 @@ window.MOTION_CATALOG=[
     "description": "Túnel infinito em fragment shader: coordenadas polares com profundidade 0.25/r geram anéis que avançam para o espectador, com segmentos angulares e parallax do centro pelo cursor.",
     "inspiration": "",
     "prompt": "Implemente tunel em fragment shader puro (WebGL1): coordenadas polares a partir do centro (atan e length, com r protegido por +0.001); profundidade = 0.25 / r + u_time * 0.6; aneis = 0.5 + 0.5 * sin(profundidade * 14) e segmentos = 0.5 + 0.5 * sin(angulo * 10 + u_time * 0.4); cor = mistura da paleta SatoTech por aneis * 0.7 + segmentos * 0.3, atenuada por smoothstep(0.0, 0.45, r) e com o centro protegido por smoothstep(0.0, 0.12, r). Parallax: deslocar o centro em (mouse - 0.5) * 0.15 * intensidade. Valide compilacao e link; fallback estatico CSS se falhar. Velocidade escala u_time. prefers-reduced-motion: um unico quadro. Aceite: sensacao continua de avanco pelo tunel, sem estouro no centro e sem erro de console.",
-    "code": "/* ML-035 Depth Tunnel WebGL — SatoTech Motion Lab — MIT */"
+    "code": "/* ML-035 Depth Tunnel WebGL — SatoTech Motion Lab — MIT */",
+    "aplicacao": "Abertura de página de games, evento, música eletrônica ou lançamento com data marcada: o túnel puxa o olhar para o centro da tela.",
+    "contraindicacoes": "Evitar em página de leitura e para público sensível a movimento intenso; o avanço contínuo pode causar desconforto. Nunca usar atrás de formulário ou de preço.",
+    "combinacoes": [
+      "ML-016",
+      "ML-018",
+      "ML-012"
+    ],
+    "conversao": "É o efeito mais forte do catálogo para criar expectativa em lançamento. Em página de venda comum, o exagero atrapalha: reservar para campanhas com um único botão no centro.",
+    "alternativa": "ML-032 (flow field) mantém o fundo em shader com movimento bem mais calmo e custo parecido."
   }
 ];

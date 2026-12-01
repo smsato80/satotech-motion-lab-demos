@@ -29,7 +29,11 @@ button:hover{border-color:var(--accent)}
 footer{padding:24px 20px;border-top:1px solid var(--border);text-align:center;color:var(--muted)}
 .marquee{overflow:hidden;white-space:nowrap}.marquee-track{display:inline-block;animation:mq 12s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
 .sync-prog{animation:prog 12s linear infinite}@keyframes prog{from{width:0%}to{width:100%}}
-.grad-text{background:linear-gradient(90deg,#00A651,#00c2a8,#2196f3,#00A651);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gr 4s linear infinite}@keyframes gr{to{background-position:300% 0}}
+.grad-text{background:linear-gradient(90deg,#00A651,#00c2a8,#2196f3,#00A651);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gr 4s linear infinite;font-size:52px}@keyframes gr{to{background-position:300% 0}}
+.cnt{font-size:44px}
+.comercial{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);font-size:14px;line-height:1.55;overflow-wrap:break-word}
+.comercial h3{margin:0 0 8px;font-size:15px}
+.comercial p{margin:6px 0}
 .cube-scene{perspective:600px}.cube{width:120px;height:120px;position:relative;transform-style:preserve-3d;animation:spin 8s linear infinite}.cube div{position:absolute;inset:0;background:rgba(0,166,81,.35);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800}
 @keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
 @media(max-width:480px){.stage{height:320px}.grid{grid-template-columns:1fr;padding:14px}.stage #scrolly{height:124px!important}.stage #capscroll{height:210px!important}.stage #tilt{max-width:100%}.stage .grad-text{font-size:38px}.stage .cnt{font-size:34px}}
