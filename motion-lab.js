@@ -378,7 +378,7 @@ const DEMOS={
    gl.uniform1i(gl.getUniformLocation(prog,'u_tex'),0);
    cleanups.push(()=>{try{gl.deleteTexture(t);}catch(e){console.warn('ML-031: cleanup de textura falhou',e);}});
  }});
- txt('<p style="letter-spacing:.25em;text-shadow:0 2px 10px #000">RIPPLE · MOVA O CURSOR SOBRE A IMAGEM</p>');},
+ /* Sem legenda HTML: a instrucao ja esta escrita na propria textura (Mova o cursor...) e a legenda centralizada sobrepunha o titulo. */},
 'ML-032':()=>{ // Campo de fluxo (flow field) em fragment shader puro
  const fsrc=[
   'precision mediump float;','varying vec2 v_uv;','uniform float u_time;','uniform vec2 u_res;','uniform vec2 u_mouse;','uniform float u_intensity;',
